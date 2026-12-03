@@ -18,7 +18,7 @@
 
 ## Zanim zaczniesz
 
-Wykryj: `git --version`, `gh --version`, `gh auth status`. Jeśli wszystko jest i `gh` jest zalogowany, przejdź do kroku 4.
+Wykryj: `git --version`, `gh --version`, `gh auth status`. Jeśli wszystko jest i `gh` jest zalogowany, przejdź do kroku 3 (tylko podpis zmian), potem do kroku 4.
 
 ## Kroki
 

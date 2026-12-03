@@ -58,7 +58,7 @@ Wtyczka `claude-obsidian` (wtyczka społeczności, wymaga Pythona) nie jest inst
 
 ## Czego zestaw nie robi
 
-- Nie zmienia uprawnień Claude, zapory, antywirusa. Do Claude dodaje tylko wymienione wyżej skille i, za zgodą, wtyczkę Codex.
+- Nie zmienia uprawnień Claude, zapory, antywirusa. Do Claude dodaje tylko wymienione wyżej skille (wczytywane w każdej nowej rozmowie Claude Code) i, za zgodą, wtyczkę Codex.
 - Nie zapisuje i nie widzi haseł.
 - Nie wysyła maili ani niczego nie publikuje bez wyraźnego „tak” osoby.
 - Nie instaluje niczego na serwerach. W telefonie aplikację Bitwarden instaluje osoba sama.

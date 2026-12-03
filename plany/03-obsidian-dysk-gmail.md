@@ -40,7 +40,7 @@ Etap ma trzy części, które można pominąć osobno: **Dysk** (kroki 1–3), *
 2. Poproś osobę o zamknięcie Obsidianu i innych rozmów Claude otwartych w starym folderze.
 3. Policz pliki w starym folderze (PowerShell: `(Get-ChildItem -LiteralPath "<stary folder>" -Recurse -File -Force).Count`; macOS: `find "<stary folder>" -type f | wc -l`).
 4. **Decyzja osoby:** pokaż skąd i dokąd przenosisz, poczekaj na „tak”.
-5. **Skopiuj**, nie przenoś: PowerShell `Copy-Item -LiteralPath "<stary folder>" -Destination "<Dysk>\Mój dysk\Vault <Imię>" -Recurse` (nazwę „Mój dysk” / „My Drive” weź z wykrycia); macOS `cp -R "<stary folder>" "<Dysk>/Mój dysk/Vault <Imię>"`.
+5. Upewnij się, że folder docelowy jeszcze nie istnieje (inaczej kopia trafi do jego środka). **Skopiuj**, nie przenoś: PowerShell `Copy-Item -LiteralPath "<stary folder>" -Destination "<Dysk>\Mój dysk\Vault <Imię>" -Recurse` (nazwę „Mój dysk” / „My Drive” weź z wykrycia); macOS `cp -R "<stary folder>" "<Dysk>/Mój dysk/Vault <Imię>"`.
 6. Policz pliki w nowym miejscu. Liczba ma być równa tej z punktu 3.
 7. Dopiero gdy się zgadza: zapytaj osobę, czy usunąć stary folder. Po „tak” usuń go; bez zgody zostaw i zapisz w postępie, że istnieją dwie kopie i która jest aktualna.
 8. Zaktualizuj ścieżkę w postępie i w notatce „Mój zestaw AI”.

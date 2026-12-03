@@ -1,12 +1,12 @@
 ---
 name: druga-opinia
-description: Druga opinia od innych modeli AI. Zadaje to samo pytanie Codexowi (OpenAI) i Grokowi (xAI), niezależnie i tylko do odczytu, a potem porównuje odpowiedzi z własnym stanowiskiem. Używaj, gdy użytkownik wpisze /druga-opinia albo poprosi o „drugą opinię”, „sprawdź to u innych modeli”, „zapytaj Codexa/Groka”, oraz przy ważnych decyzjach, gdy sam o to poprosi.
+description: Druga opinia od innych modeli AI. Zadaje to samo pytanie Codexowi (OpenAI) i Grokowi (xAI), niezależnie, w pustym folderze tymczasowym, a potem porównuje odpowiedzi z własnym stanowiskiem. Używaj, gdy użytkownik wpisze /druga-opinia albo poprosi o „drugą opinię”, „sprawdź to u innych modeli”, „zapytaj Codexa/Groka”, oraz przy ważnych decyzjach, gdy sam o to poprosi.
 argument-hint: "[pytanie albo wskazanie, co ocenić]"
 ---
 
 # /druga-opinia — to samo pytanie do innych modeli
 
-Cel: zanim użytkownik podejmie ważną decyzję, dostaje niezależne spojrzenie od jednego albo dwóch innych modeli i jasne porównanie. Inne modele tylko odpowiadają. Niczego nie zmieniają w plikach.
+Cel: zanim użytkownik podejmie ważną decyzję, dostaje niezależne spojrzenie od jednego albo dwóch innych modeli i jasne porównanie. Inne modele tylko odpowiadają. Uruchamiasz je w pustym folderze tymczasowym, z dala od plików użytkownika.
 
 Pytanie: `$ARGUMENTS`. Jeśli puste, ustal je z rozmowy i potwierdź jednym zdaniem.
 

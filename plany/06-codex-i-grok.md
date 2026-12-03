@@ -95,7 +95,7 @@ Jeśli części A i B zostały pominięte, pomiń też tę.
 ## Gdy coś nie działa
 
 - `codex login` nie otwiera przeglądarki → `codex login --device-auth` (kod wpisywany na stronie; może wymagać włączenia w ustawieniach bezpieczeństwa ChatGPT).
-- Grok kończy po jednym zdaniu z `cancelled` → patrz skill `druga-opinia`, krok 4 (dodaj `--disable-web-search`).
+- Grok kończy po jednym zdaniu z `cancelled` → patrz skill `druga-opinia`, krok 4, Uwagi (uprość pytanie).
 - Model przestał odpowiadać po kilku tygodniach → wygasło logowanie: `codex login`, `grok login`.
 
 ## Jak cofnąć

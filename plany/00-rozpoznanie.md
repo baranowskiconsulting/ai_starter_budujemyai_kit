@@ -45,7 +45,7 @@ Get-CimInstance Win32_LogicalDisk | Where-Object { $_.VolumeName -like '*Google*
 
 ```bash
 sw_vers -productVersion
-for t in brew git gh node python3 codex grok rclone; do command -v $t >/dev/null && echo "$t => $(command -v $t)" || echo "$t => brak"; done
+for t in brew git gh node codex grok rclone; do command -v $t >/dev/null && echo "$t => $(command -v $t)" || echo "$t => brak"; done
 ls /Applications | grep -E -i 'obsidian|google drive|handy|bitwarden'
 ls ~/Library/CloudStorage 2>/dev/null | grep -i google
 ```
