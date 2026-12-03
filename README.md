@@ -74,6 +74,12 @@ strona/       index.html: mindmapa, know-how, instrukcja dla człowieka
 
 Zasady pracy w `CLAUDE.md` wywodzą się z publicznie opisanych praktyk Borisa Cherny'ego, twórcy Claude Code, i zostały dopasowane do pracy małej firmy przez BudujemyAI. Resztę zestawu zbudowaliśmy i poprawialiśmy na własnej codziennej pracy; lista potknięć jest w [`docs/pulapki.md`](docs/pulapki.md).
 
+## Licencja
+
+Apache License 2.0, zobacz [`LICENSE`](LICENSE) i [`NOTICE`](NOTICE). Copyright 2026 Daniel Baranowski, BudujemyAI.
+
+Zestaw zawiera wyłącznie instrukcje i szablony. Programy, które pomaga zainstalować, są osobnymi produktami na własnych licencjach i nie są częścią tego repozytorium.
+
 ---
 
 **BudujemyAI · Daniel Baranowski** — wdrażanie AI w małych i średnich firmach. Pytania i uwagi: budujemyai.pl

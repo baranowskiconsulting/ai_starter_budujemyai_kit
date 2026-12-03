@@ -1,0 +1,15 @@
+AI Starter BudujemyAI Kit
+Copyright 2026 Daniel Baranowski, BudujemyAI
+
+This product is licensed under the Apache License, Version 2.0
+(see the LICENSE file).
+
+This product contains instructions and templates only. It does not include
+or redistribute any of the programs it helps to install (Claude Code,
+Bitwarden, Google Drive for desktop, Obsidian, rclone, Handy, Git, GitHub
+CLI, Codex CLI, Node.js, Grok CLI). Each of them is a separate product under
+its own licence and terms of service, obtained by the user from its
+publisher or from a package manager.
+
+The working rules in the CLAUDE.md template are adapted from publicly
+described practices of Boris Cherny, the creator of Claude Code.
