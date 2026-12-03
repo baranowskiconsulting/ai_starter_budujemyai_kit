@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--TRESC-START-->
+<title>AI Starter BudujemyAI Kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Zestaw startowy do pracy z Claude: wklejasz jeden adres, a Claude krok po kroku stawia Ci warsztat z notatkami, dyktowaniem, sejfem na hasła, GitHubem i drugimi opiniami.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Układ: wąska kolumna tekstu, mindmapa jako plan warsztatu, etapy jako taśma kart.
+   Dwa kolory ról: stal = to, co robi Claude; bursztyn = to, co robisz Ty. */
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --surface-2: #e8ecf2;
+  --fg: #141a24;
+  --muted: #566072;
+  --line: #d4dae4;
+  --steel: #2a5a88;
+  --steel-soft: #dfe9f4;
+  --amber: #8f5200;
+  --amber-soft: #fbefd6;
+  --ok: #1d7a4a;
+  --ok-soft: #dff2e7;
+  --screen: #1a2230;
+  --screen-fg: #dfe6f0;
+  --screen-muted: #9aa5b6;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  color-scheme: light;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141c; --surface: #161d28; --surface-2: #1d2634; --fg: #e4e9f1; --muted: #9aa5b6; --line: #2a3446;
+    --steel: #86b6e6; --steel-soft: #1b2c40; --amber: #f0b955; --amber-soft: #3a2d12; --ok: #5fcf93; --ok-soft: #15301f;
+    --screen: #0a0e14; --screen-fg: #dfe6f0; --screen-muted: #8f9bad; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141c; --surface: #161d28; --surface-2: #1d2634; --fg: #e4e9f1; --muted: #9aa5b6; --line: #2a3446;
+  --steel: #86b6e6; --steel-soft: #1b2c40; --amber: #f0b955; --amber-soft: #3a2d12; --ok: #5fcf93; --ok-soft: #15301f;
+  --screen: #0a0e14; --screen-fg: #dfe6f0; --screen-muted: #8f9bad; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+img, svg { max-width: 100%; }
+[hidden] { display: none !important; }
+.wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 72px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; letter-spacing: -0.01em; }
+h3 { font-size: 1.12rem; font-weight: 600; }
+p, ul, ol { margin: 0; }
+ul, ol { padding-left: 1.2em; display: grid; gap: 6px; }
+a { color: var(--steel); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--steel); outline-offset: 2px; }
+code { font-family: var(--font-mono); font-size: 0.88em; background: var(--surface-2); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--steel); }
+.lead { font-size: 1.15rem; color: var(--muted); max-width: 62ch; }
+section { display: grid; gap: 28px; }
+.sec-head { display: grid; gap: 10px; max-width: 68ch; }
+.sec-head p { color: var(--muted); }
+
+/* HERO */
+.hero { padding-top: 56px; display: grid; gap: 40px; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; }
+.hero-text { display: grid; gap: 20px; min-width: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.chip { font-family: var(--font-mono); font-size: 0.8rem; padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+
+/* Okno wiadomości: jedyny „ekran” na stronie */
+.msg { background: var(--screen); color: var(--screen-fg); border-radius: 14px; padding: 18px; display: grid; gap: 14px; min-width: 0; }
+.msg-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--screen-muted); }
+.msg-text { font-family: var(--font-mono); font-size: 0.92rem; line-height: 1.65; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+.msg-foot { font-size: 0.85rem; color: var(--screen-muted); }
+.copy { font: 600 0.82rem var(--font-body); color: var(--screen); background: var(--screen-fg); border: 0; border-radius: 8px; padding: 7px 14px; cursor: pointer; }
+.copy:hover { filter: brightness(0.92); }
+
+/* MINDMAPA */
+.map { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.map svg { display: block; width: 100%; height: auto; }
+.map .tall { display: none; }
+.mm-link { fill: none; stroke: var(--steel); stroke-opacity: 0.45; stroke-width: 2; }
+.mm-twig { fill: none; stroke: var(--steel); stroke-opacity: 0.4; stroke-width: 1.5; }
+.mm-pill { fill: var(--steel-soft); stroke: var(--steel); stroke-width: 1.5; }
+.mm-pill.opt { fill: var(--surface-2); stroke: var(--muted); stroke-dasharray: 5 4; }
+.mm-num { fill: var(--steel); }
+.mm-num.opt { fill: var(--muted); }
+.mm-numtxt { fill: var(--surface); font: 600 13px var(--font-mono); text-anchor: middle; }
+.mm-name { fill: var(--fg); font: 600 15px var(--font-display); }
+.mm-leaf { fill: var(--fg); font: 500 13.5px var(--font-body); }
+.mm-core { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 2; }
+.mm-coretxt { fill: var(--fg); font: 800 21px var(--font-display); text-anchor: middle; }
+.mm-coresub { fill: var(--muted); font: 500 12.5px var(--font-body); text-anchor: middle; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.88rem; color: var(--muted); padding: 0; list-style: none; }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.sw { width: 26px; height: 14px; border-radius: 7px; border: 1.5px solid var(--steel); background: var(--steel-soft); flex: none; }
+.sw.opt { border: 1.5px dashed var(--muted); background: var(--surface-2); }
+
+/* START W 3 KROKACH */
+.start { counter-reset: krok; display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; list-style: none; }
+.start li { counter-increment: krok; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.start li::before { content: counter(krok); font: 800 1.6rem var(--font-display); color: var(--amber); line-height: 1; }
+.start p { color: var(--muted); }
+
+/* ETAPY */
+.stages { display: grid; gap: 12px; padding: 0; list-style: none; }
+.stage { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: grid; gap: 14px 24px; grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.stage-id { display: grid; gap: 6px; min-width: 0; }
+.stage-no { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.stage-time { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+.who { display: grid; gap: 4px; min-width: 0; font-size: 0.95rem; }
+.who b { font: 600 0.74rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.who.claude b { color: var(--steel); }
+.who.ty b { color: var(--amber); }
+.tag-opt { justify-self: start; font: 600 0.72rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); border-radius: 999px; padding: 1px 8px; }
+
+/* TABELE */
+.tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.95rem; }
+th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font: 600 0.74rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); background: var(--surface-2); }
+.yes { color: var(--ok); font-weight: 600; }
+.pay { color: var(--amber); font-weight: 600; }
+
+/* KNOW-HOW */
+.know { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.card p, .card li { color: var(--muted); }
+.card strong { color: var(--fg); }
+.say { display: grid; gap: 8px; padding: 0; list-style: none; }
+.say li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 10px 12px; border-radius: 10px; background: var(--amber-soft); color: var(--fg); font-size: 0.95rem; }
+.say b { font: 600 0.74rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); padding-top: 3px; }
+.loop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; list-style: none; }
+.loop li { background: var(--steel-soft); color: var(--fg); border-radius: 999px; padding: 6px 14px; font-weight: 500; font-size: 0.93rem; }
+.loop li.arrow { background: none; padding: 0; color: var(--muted); }
+
+/* PUŁAPKI */
+.traps { display: grid; gap: 12px 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.trap { display: grid; gap: 4px; padding: 16px 0; border-top: 1px solid var(--line); min-width: 0; }
+.trap p { color: var(--muted); font-size: 0.97rem; }
+
+/* CO DALEJ + STOPKA */
+.next { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; list-style: none; }
+.next li { background: var(--surface-2); border-radius: 12px; padding: 16px 18px; display: grid; gap: 4px; min-width: 0; }
+.next span { color: var(--muted); font-size: 0.95rem; }
+footer { border-top: 1px solid var(--line); padding-top: 24px; display: grid; gap: 6px; color: var(--muted); font-size: 0.93rem; }
+footer strong { color: var(--fg); font-family: var(--font-display); font-size: 1.05rem; }
+
+@media (max-width: 860px) {
+  .wrap { gap: 56px; }
+  .hero { grid-template-columns: minmax(0, 1fr); padding-top: 36px; gap: 28px; }
+  .start, .know, .traps, .next { grid-template-columns: minmax(0, 1fr); }
+  .stage { grid-template-columns: minmax(0, 1fr); }
+  .map { padding: 14px; }
+  .map .wide { display: none; }
+  .map .tall { display: block; }
+  .say li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+</style>
+<!--HEAD-END-->
+</head>
+<body>
+<!--BODY-START-->
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">AI Starter BudujemyAI Kit · wersja 0.1</p>
+    <h1>Wklejasz jeden adres. Claude stawia Ci cały warsztat.</h1>
+    <p class="lead">Zestaw startowy dla właścicieli małych firm i twórców. Twój Claude przeprowadza Cię etapami przez wszystko, czego potrzeba do płynnej pracy z AI: własne zasady współpracy, notatki, dyktowanie głosem, sejf na hasła, GitHub i drugie opinie od innych modeli.</p>
+    <ul class="chips">
+      <li class="chip">ok. 3 godziny, w 2–3 podejściach</li>
+      <li class="chip">Windows 11 i macOS</li>
+      <li class="chip">każdy etap można pominąć</li>
+    </ul>
+  </div>
+  <div class="msg" aria-label="Wiadomość, od której zaczynasz">
+    <div class="msg-bar"><span>Twoja pierwsza wiadomość do Claude</span><button class="copy" id="kopiuj" type="button">Kopiuj</button></div>
+    <pre class="msg-text" id="wiadomosc">Przeprowadź mnie przez instalację zestawu z repozytorium https://github.com/baranowskiconsulting/ai_starter_budujemyai_kit etap po etapie. Pytaj mnie przed każdą zmianą na komputerze.</pre>
+    <p class="msg-foot">Wklej ją w Claude Code. Przerwaną instalację wznawiasz w dowolnej rozmowie poleceniem <code style="background:transparent;padding:0;color:inherit">/starter-kit</code>.</p>
+  </div>
+</header>
+
+<section aria-labelledby="h-mapa">
+  <div class="sec-head">
+    <p class="eyebrow">Mapa zestawu</p>
+    <h2 id="h-mapa">Siedem części jednego warsztatu</h2>
+    <p>W środku jesteś Ty i Claude. Każda gałąź to jeden etap instalacji i jedna umiejętność, która zostaje z Tobą na co dzień.</p>
+  </div>
+  <div class="map">
+    <svg class="wide" viewBox="30 0 1120 640" role="img" aria-label="Mapa zestawu: w środku Ty i Claude, wokół siedem części: 1. Struktura (CLAUDE.md: kim jesteś, plan, sprawdzenie, lekcja, folder pracy i Start); 2. Hasła (Bitwarden, region EU, hasło główne na kartce, zero haseł w rozmowie); 3. Notatki i poczta (Obsidian na Dysku Google, Gmail i Kalendarz w Claude, rclone: Dokumenty Google); 4. Głos (Handy: przytrzymaj i mów, działa bez internetu, polecenie w 4 częściach); 5. Projekty (GitHub: historia zmian, prywatna kopia, kod poza Dyskiem); 6. Drugie opinie (Codex (OpenAI), Grok (xAI), polecenie /druga-opinia); 7. Ciągłość (/handoff i STAN.md, notatka „Mój zestaw AI”, nawyki na co dzień)." xmlns="http://www.w3.org/2000/svg"><path class="mm-link" d="M656 320 C710 320 630 86 690 86"/><path class="mm-twig" d="M874 86 C890 86 886 56 902 56"/><path class="mm-twig" d="M874 86 C890 86 886 86 902 86"/><path class="mm-twig" d="M874 86 C890 86 886 116 902 116"/><path class="mm-link" d="M656 320 C710 320 630 242 690 242"/><path class="mm-twig" d="M874 242 C890 242 886 212 902 212"/><path class="mm-twig" d="M874 242 C890 242 886 242 902 242"/><path class="mm-twig" d="M874 242 C890 242 886 272 902 272"/><path class="mm-link" d="M656 320 C710 320 630 398 690 398"/><path class="mm-twig" d="M874 398 C890 398 886 368 902 368"/><path class="mm-twig" d="M874 398 C890 398 886 398 902 398"/><path class="mm-twig" d="M874 398 C890 398 886 428 902 428"/><path class="mm-link" d="M656 320 C710 320 630 554 690 554"/><path class="mm-twig" d="M874 554 C890 554 886 524 902 524"/><path class="mm-twig" d="M874 554 C890 554 886 554 902 554"/><path class="mm-twig" d="M874 554 C890 554 886 584 902 584"/><path class="mm-link" d="M464 320 C410 320 490 140 430 140"/><path class="mm-twig" d="M246 140 C230 140 234 110 218 110"/><path class="mm-twig" d="M246 140 C230 140 234 140 218 140"/><path class="mm-twig" d="M246 140 C230 140 234 170 218 170"/><path class="mm-link" d="M464 320 C410 320 490 320 430 320"/><path class="mm-twig" d="M246 320 C230 320 234 290 218 290"/><path class="mm-twig" d="M246 320 C230 320 234 320 218 320"/><path class="mm-twig" d="M246 320 C230 320 234 350 218 350"/><path class="mm-link" d="M464 320 C410 320 490 500 430 500"/><path class="mm-twig" d="M246 500 C230 500 234 470 218 470"/><path class="mm-twig" d="M246 500 C230 500 234 500 218 500"/><path class="mm-twig" d="M246 500 C230 500 234 530 218 530"/><rect class="mm-core" x="464" y="274" width="192" height="92" rx="22"/><text class="mm-coretxt" x="560" y="322">Ty + Claude</text><text class="mm-coresub" x="560" y="344">jeden warsztat</text><text class="mm-leaf" x="908" y="60.5">CLAUDE.md: kim jesteś</text><text class="mm-leaf" x="908" y="90.5">plan, sprawdzenie, lekcja</text><text class="mm-leaf" x="908" y="120.5">folder pracy i Start</text><rect class="mm-pill" x="690" y="64" width="184" height="44" rx="22"/><circle class="mm-num" cx="712" cy="86" r="14"/><text class="mm-numtxt" x="712" y="90.5">1</text><text class="mm-name" x="736" y="91">Struktura</text><text class="mm-leaf" x="908" y="216.5">Bitwarden, region EU</text><text class="mm-leaf" x="908" y="246.5">hasło główne na kartce</text><text class="mm-leaf" x="908" y="276.5">zero haseł w rozmowie</text><rect class="mm-pill" x="690" y="220" width="184" height="44" rx="22"/><circle class="mm-num" cx="712" cy="242" r="14"/><text class="mm-numtxt" x="712" y="246.5">2</text><text class="mm-name" x="736" y="247">Hasła</text><text class="mm-leaf" x="908" y="372.5">Obsidian na Dysku Google</text><text class="mm-leaf" x="908" y="402.5">Gmail i Kalendarz w Claude</text><text class="mm-leaf" x="908" y="432.5">rclone: Dokumenty Google</text><rect class="mm-pill" x="690" y="376" width="184" height="44" rx="22"/><circle class="mm-num" cx="712" cy="398" r="14"/><text class="mm-numtxt" x="712" y="402.5">3</text><text class="mm-name" x="736" y="403">Notatki i poczta</text><text class="mm-leaf" x="908" y="528.5">Handy: przytrzymaj i mów</text><text class="mm-leaf" x="908" y="558.5">działa bez internetu</text><text class="mm-leaf" x="908" y="588.5">polecenie w 4 częściach</text><rect class="mm-pill" x="690" y="532" width="184" height="44" rx="22"/><circle class="mm-num" cx="712" cy="554" r="14"/><text class="mm-numtxt" x="712" y="558.5">4</text><text class="mm-name" x="736" y="559">Głos</text><text class="mm-leaf" text-anchor="end" x="212" y="114.5">/handoff i STAN.md</text><text class="mm-leaf" text-anchor="end" x="212" y="144.5">notatka „Mój zestaw AI”</text><text class="mm-leaf" text-anchor="end" x="212" y="174.5">nawyki na co dzień</text><rect class="mm-pill" x="246" y="118" width="184" height="44" rx="22"/><circle class="mm-num" cx="268" cy="140" r="14"/><text class="mm-numtxt" x="268" y="144.5">7</text><text class="mm-name" x="292" y="145">Ciągłość</text><text class="mm-leaf" text-anchor="end" x="212" y="294.5">Codex (OpenAI)</text><text class="mm-leaf" text-anchor="end" x="212" y="324.5">Grok (xAI)</text><text class="mm-leaf" text-anchor="end" x="212" y="354.5">polecenie /druga-opinia</text><rect class="mm-pill opt" x="246" y="298" width="184" height="44" rx="22"/><circle class="mm-num opt" cx="268" cy="320" r="14"/><text class="mm-numtxt" x="268" y="324.5">6</text><text class="mm-name" x="292" y="325">Drugie opinie</text><text class="mm-leaf" text-anchor="end" x="212" y="474.5">GitHub: historia zmian</text><text class="mm-leaf" text-anchor="end" x="212" y="504.5">prywatna kopia</text><text class="mm-leaf" text-anchor="end" x="212" y="534.5">kod poza Dyskiem</text><rect class="mm-pill" x="246" y="478" width="184" height="44" rx="22"/><circle class="mm-num" cx="268" cy="500" r="14"/><text class="mm-numtxt" x="268" y="504.5">5</text><text class="mm-name" x="292" y="505">Projekty</text></svg>
+    <svg class="tall" viewBox="0 0 360 1075" role="img" aria-label="Mapa zestawu: w środku Ty i Claude, wokół siedem części: 1. Struktura (CLAUDE.md: kim jesteś, plan, sprawdzenie, lekcja, folder pracy i Start); 2. Hasła (Bitwarden, region EU, hasło główne na kartce, zero haseł w rozmowie); 3. Notatki i poczta (Obsidian na Dysku Google, Gmail i Kalendarz w Claude, rclone: Dokumenty Google); 4. Głos (Handy: przytrzymaj i mów, działa bez internetu, polecenie w 4 częściach); 5. Projekty (GitHub: historia zmian, prywatna kopia, kod poza Dyskiem); 6. Drugie opinie (Codex (OpenAI), Grok (xAI), polecenie /druga-opinia); 7. Ciągłość (/handoff i STAN.md, notatka „Mój zestaw AI”, nawyki na co dzień)." xmlns="http://www.w3.org/2000/svg"><path class="mm-link" d="M30 74 V970"/><path class="mm-link" d="M30 118 H56"/><path class="mm-twig" d="M78 139 V201"/><path class="mm-twig" d="M78 151 H90"/><path class="mm-twig" d="M78 176 H90"/><path class="mm-twig" d="M78 201 H90"/><path class="mm-link" d="M30 260 H56"/><path class="mm-twig" d="M78 281 V343"/><path class="mm-twig" d="M78 293 H90"/><path class="mm-twig" d="M78 318 H90"/><path class="mm-twig" d="M78 343 H90"/><path class="mm-link" d="M30 402 H56"/><path class="mm-twig" d="M78 423 V485"/><path class="mm-twig" d="M78 435 H90"/><path class="mm-twig" d="M78 460 H90"/><path class="mm-twig" d="M78 485 H90"/><path class="mm-link" d="M30 544 H56"/><path class="mm-twig" d="M78 565 V627"/><path class="mm-twig" d="M78 577 H90"/><path class="mm-twig" d="M78 602 H90"/><path class="mm-twig" d="M78 627 H90"/><path class="mm-link" d="M30 686 H56"/><path class="mm-twig" d="M78 707 V769"/><path class="mm-twig" d="M78 719 H90"/><path class="mm-twig" d="M78 744 H90"/><path class="mm-twig" d="M78 769 H90"/><path class="mm-link" d="M30 828 H56"/><path class="mm-twig" d="M78 849 V911"/><path class="mm-twig" d="M78 861 H90"/><path class="mm-twig" d="M78 886 H90"/><path class="mm-twig" d="M78 911 H90"/><path class="mm-link" d="M30 970 H56"/><path class="mm-twig" d="M78 991 V1053"/><path class="mm-twig" d="M78 1003 H90"/><path class="mm-twig" d="M78 1028 H90"/><path class="mm-twig" d="M78 1053 H90"/><rect class="mm-core" x="8" y="10" width="212" height="64" rx="18"/><text class="mm-coretxt" x="114" y="40">Ty + Claude</text><text class="mm-coresub" x="114" y="60">jeden warsztat</text><text class="mm-leaf" x="97" y="155.5">CLAUDE.md: kim jesteś</text><text class="mm-leaf" x="97" y="180.5">plan, sprawdzenie, lekcja</text><text class="mm-leaf" x="97" y="205.5">folder pracy i Start</text><rect class="mm-pill" x="56" y="97" width="232" height="42" rx="21"/><circle class="mm-num" cx="77" cy="118" r="13"/><text class="mm-numtxt" x="77" y="122.5">1</text><text class="mm-name" x="100" y="123">Struktura</text><text class="mm-leaf" x="97" y="297.5">Bitwarden, region EU</text><text class="mm-leaf" x="97" y="322.5">hasło główne na kartce</text><text class="mm-leaf" x="97" y="347.5">zero haseł w rozmowie</text><rect class="mm-pill" x="56" y="239" width="232" height="42" rx="21"/><circle class="mm-num" cx="77" cy="260" r="13"/><text class="mm-numtxt" x="77" y="264.5">2</text><text class="mm-name" x="100" y="265">Hasła</text><text class="mm-leaf" x="97" y="439.5">Obsidian na Dysku Google</text><text class="mm-leaf" x="97" y="464.5">Gmail i Kalendarz w Claude</text><text class="mm-leaf" x="97" y="489.5">rclone: Dokumenty Google</text><rect class="mm-pill" x="56" y="381" width="232" height="42" rx="21"/><circle class="mm-num" cx="77" cy="402" r="13"/><text class="mm-numtxt" x="77" y="406.5">3</text><text class="mm-name" x="100" y="407">Notatki i poczta</text><text class="mm-leaf" x="97" y="581.5">Handy: przytrzymaj i mów</text><text class="mm-leaf" x="97" y="606.5">działa bez internetu</text><text class="mm-leaf" x="97" y="631.5">polecenie w 4 częściach</text><rect class="mm-pill" x="56" y="523" width="232" height="42" rx="21"/><circle class="mm-num" cx="77" cy="544" r="13"/><text class="mm-numtxt" x="77" y="548.5">4</text><text class="mm-name" x="100" y="549">Głos</text><text class="mm-leaf" x="97" y="723.5">GitHub: historia zmian</text><text class="mm-leaf" x="97" y="748.5">prywatna kopia</text><text class="mm-leaf" x="97" y="773.5">kod poza Dyskiem</text><rect class="mm-pill" x="56" y="665" width="232" height="42" rx="21"/><circle class="mm-num" cx="77" cy="686" r="13"/><text class="mm-numtxt" x="77" y="690.5">5</text><text class="mm-name" x="100" y="691">Projekty</text><text class="mm-leaf" x="97" y="865.5">Codex (OpenAI)</text><text class="mm-leaf" x="97" y="890.5">Grok (xAI)</text><text class="mm-leaf" x="97" y="915.5">polecenie /druga-opinia</text><rect class="mm-pill opt" x="56" y="807" width="232" height="42" rx="21"/><circle class="mm-num opt" cx="77" cy="828" r="13"/><text class="mm-numtxt" x="77" y="832.5">6</text><text class="mm-name" x="100" y="833">Drugie opinie</text><text class="mm-leaf" x="97" y="1007.5">/handoff i STAN.md</text><text class="mm-leaf" x="97" y="1032.5">notatka „Mój zestaw AI”</text><text class="mm-leaf" x="97" y="1057.5">nawyki na co dzień</text><rect class="mm-pill" x="56" y="949" width="232" height="42" rx="21"/><circle class="mm-num" cx="77" cy="970" r="13"/><text class="mm-numtxt" x="77" y="974.5">7</text><text class="mm-name" x="100" y="975">Ciągłość</text></svg>
+  </div>
+  <ul class="legend">
+    <li><span class="sw"></span>część podstawowa</li>
+    <li><span class="sw opt"></span>część dodatkowa (wymaga płatnych kont)</li>
+  </ul>
+</section>
+
+<section aria-labelledby="h-start">
+  <div class="sec-head">
+    <p class="eyebrow">Jak zacząć</p>
+    <h2 id="h-start">Trzy ruchy i instalacja rusza</h2>
+  </div>
+  <ol class="start">
+    <li><h3>Zainstaluj Claude</h3><p>Aplikacja Claude z zakładką Code albo Claude Code w terminalu. Potrzebny jest plan Pro, Max albo Team. Pobieranie: claude.ai/download.</p></li>
+    <li><h3>Wklej wiadomość</h3><p>Tę z ramki u góry strony. Claude powie, co pobiera i dokąd, i poczeka na Twoją zgodę.</p></li>
+    <li><h3>Odpowiadaj na pytania</h3><p>Claude pyta, tłumaczy i sprawdza każdy krok. Logujesz się zawsze sam, w przeglądarce. Haseł nie wpisujesz do rozmowy.</p></li>
+  </ol>
+</section>
+
+<section aria-labelledby="h-etapy">
+  <div class="sec-head">
+    <p class="eyebrow">Etapy po kolei</p>
+    <h2 id="h-etapy">Co robi Claude, a co robisz Ty</h2>
+    <p>Kolejność ma sens: najpierw zasady, potem sejf na hasła, dopiero później konta i programy. Po każdym etapie możesz przerwać.</p>
+  </div>
+  <ol class="stages">
+    <li class="stage">
+      <div class="stage-id"><span class="stage-no">Etap 0</span><h3>Rozpoznanie</h3><span class="stage-time">ok. 10 min</span></div>
+      <div class="who claude"><b>Claude</b><span>Sprawdza, jaki masz system i co już jest zainstalowane. Niczego nie zmienia. Pokazuje listę tego, co zestaw może zainstalować.</span></div>
+      <div class="who ty"><b>Ty</b><span>Odpowiadasz na kilka pytań: czy komputer jest Twój, jakie masz konta. Wybierasz etapy do pominięcia.</span></div>
+    </li>
+    <li class="stage">
+      <div class="stage-id"><span class="stage-no">Etap 1</span><h3>Struktura i CLAUDE.md</h3><span class="stage-time">ok. 25 min</span></div>
+      <div class="who claude"><b>Claude</b><span>Pyta, kim jesteś, co tworzysz i dla kogo. Z odpowiedzi pisze Twój plik CLAUDE.md i zakłada folder pracy z planem zadań i dziennikiem lekcji.</span></div>
+      <div class="who ty"><b>Ty</b><span>Opowiadasz o swojej pracy i akceptujesz plik. Na koniec zlecasz Claude pierwsze prawdziwe zadanie.</span></div>
+    </li>
+    <li class="stage">
+      <div class="stage-id"><span class="stage-no">Etap 2</span><h3>Bitwarden</h3><span class="stage-time">ok. 20 min</span></div>
+      <div class="who claude"><b>Claude</b><span>Tłumaczy krok po kroku i czeka. Sejfu nie widzi i nie prosi o żadne hasło.</span></div>
+      <div class="who ty"><b>Ty</b><span>Zakładasz sejf w regionie EU, zapisujesz hasło główne na kartce, włączasz logowanie dwuetapowe, instalujesz aplikację w telefonie.</span></div>
+    </li>
+    <li class="stage">
+      <div class="stage-id"><span class="stage-no">Etap 3</span><h3>Obsidian, Dysk Google, Gmail</h3><span class="stage-time">ok. 40 min</span></div>
+      <div class="who claude"><b>Claude</b><span>Instaluje Dysk Google na komputer i Obsidian, przenosi folder pracy na Dysk, sprawdza odczyt notatek. Dodatkowo może podłączyć rclone, żeby czytać Dokumenty i Arkusze Google.</span></div>
+      <div class="who ty"><b>Ty</b><span>Logujesz się do Google, otwierasz folder w Obsidianie i włączasz w Claude łączniki Gmail, Kalendarz i Dysk.</span></div>
+    </li>
+    <li class="stage">
+      <div class="stage-id"><span class="stage-no">Etap 4</span><h3>Handy</h3><span class="stage-time">ok. 15 min</span></div>
+      <div class="who claude"><b>Claude</b><span>Instaluje Handy i prowadzi przez ustawienia: model do polskiego, skrót, start razem z systemem.</span></div>
+      <div class="who ty"><b>Ty</b><span>Wybierasz mikrofon i skrót. Dyktujesz pierwsze polecenie: przytrzymujesz klawisze, mówisz, puszczasz.</span></div>
+    </li>
+    <li class="stage">
+      <div class="stage-id"><span class="stage-no">Etap 5</span><h3>GitHub</h3><span class="stage-time">ok. 20 min</span></div>
+      <div class="who claude"><b>Claude</b><span>Instaluje Git i GitHub CLI, zakłada folder na projekty poza Dyskiem i wysyła pierwszy prywatny projekt próbny.</span></div>
+      <div class="who ty"><b>Ty</b><span>Zakładasz konto na GitHubie, włączasz logowanie dwuetapowe i zatwierdzasz połączenie komputera w przeglądarce.</span></div>
+    </li>
+    <li class="stage">
+      <div class="stage-id"><span class="stage-no">Etap 6</span><h3>Codex i Grok</h3><span class="stage-time">ok. 30 min</span><span class="tag-opt">dodatkowy</span></div>
+      <div class="who claude"><b>Claude</b><span>Instaluje Codex, sprawdza oba modele pytaniem próbnym i dodaje polecenie <code>/druga-opinia</code>.</span></div>
+      <div class="who ty"><b>Ty</b><span>Logujesz się kontem ChatGPT i kontem xAI. Instalator Groka uruchamiasz sam, jednym poleceniem ze strony producenta.</span></div>
+    </li>
+    <li class="stage">
+      <div class="stage-id"><span class="stage-no">Etap 7</span><h3>Płynna praca</h3><span class="stage-time">ok. 15 min</span></div>
+      <div class="who claude"><b>Claude</b><span>Dodaje polecenie <code>/handoff</code> i uzupełnia notatkę „Mój zestaw AI”: co masz, jak tego użyć, co zrobić, gdy przestanie działać.</span></div>
+      <div class="who ty"><b>Ty</b><span>Poznajesz siedem nawyków pracy i robisz próbne przekazanie pracy do nowej rozmowy.</span></div>
+    </li>
+    <li class="stage">
+      <div class="stage-id"><span class="stage-no">Etap 8</span><h3>Odbiór</h3><span class="stage-time">ok. 20 min</span></div>
+      <div class="who claude"><b>Claude</b><span>Przeprowadza jedno zadanie przez cały zestaw i daje raport: co działa, co pominięte, jak do tego wrócić.</span></div>
+      <div class="who ty"><b>Ty</b><span>Dyktujesz prawdziwe zadanie, zatwierdzasz plan, dajesz jedną poprawkę i oglądasz wynik w Obsidianie.</span></div>
+    </li>
+  </ol>
+</section>
+
+<section aria-labelledby="h-potrzeby">
+  <div class="sec-head">
+    <p class="eyebrow">Czego potrzebujesz</p>
+    <h2 id="h-potrzeby">Konta i koszty</h2>
+    <p>Programy z zestawu są bezpłatne. Płacisz tylko za plany AI, z których korzystasz. Ceny i zakres planów się zmieniają, więc przed zakupem sprawdź stronę dostawcy.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Co</th><th>Do czego</th><th>Koszt</th><th>Etap</th></tr></thead>
+      <tbody>
+        <tr><td>Claude: plan Pro, Max albo Team</td><td>główny asystent; bez niego zestaw nie ruszy</td><td class="pay">płatny</td><td>przed startem</td></tr>
+        <tr><td>Konto Google</td><td>Dysk na notatki, Gmail, Kalendarz</td><td class="yes">bezpłatne</td><td>3</td></tr>
+        <tr><td>Bitwarden</td><td>sejf na hasła</td><td class="yes">bezpłatny (Premium opcjonalnie)</td><td>2</td></tr>
+        <tr><td>Obsidian, Dysk Google na komputer, rclone</td><td>notatki i pliki</td><td class="yes">bezpłatne</td><td>3</td></tr>
+        <tr><td>Handy</td><td>dyktowanie</td><td class="yes">bezpłatny, otwarty kod</td><td>4</td></tr>
+        <tr><td>GitHub</td><td>historia i kopia projektów</td><td class="yes">bezpłatny</td><td>5</td></tr>
+        <tr><td>ChatGPT (dla Codexa)</td><td>druga opinia od modelu OpenAI</td><td class="pay">zależnie od planu</td><td>6</td></tr>
+        <tr><td>xAI / X (dla Groka)</td><td>druga opinia od modelu xAI</td><td class="pay">płatny abonament</td><td>6</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="color:var(--muted);max-width:68ch">Komputer: Windows 11 albo macOS, na którym możesz instalować programy. Windows jest sprawdzony w praktyce. Instrukcje dla macOS powstały na podstawie dokumentacji i czekają na pierwsze sprawdzenie na komputerze.</p>
+</section>
+
+<section aria-labelledby="h-know">
+  <div class="sec-head">
+    <p class="eyebrow">Know-how</p>
+    <h2 id="h-know">Cztery nawyki, które robią różnicę</h2>
+    <p>Narzędzia to połowa. Druga połowa to sposób, w jaki z nimi rozmawiasz.</p>
+  </div>
+  <div class="know">
+    <div class="card">
+      <h3>Dyktuj polecenie w czterech częściach</h3>
+      <p>Mówimy 3–4 razy szybciej, niż piszemy. Dłuższe, pełne polecenie daje lepszy wynik niż trzy słowa wpisane w pośpiechu.</p>
+      <ul class="say">
+        <li><b>Kontekst</b><span>„Piszę do klienta, który od miesiąca nie odpowiada na ofertę.”</span></li>
+        <li><b>Zadanie</b><span>„Napisz krótkiego maila z przypomnieniem.”</span></li>
+        <li><b>Format</b><span>„Najwyżej pięć zdań, na ty, bez nacisku.”</span></li>
+        <li><b>Miara</b><span>„Ma kończyć się jednym konkretnym pytaniem.”</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Plan, sprawdzenie, lekcja</h3>
+      <p>To serce pliku CLAUDE.md. Zasady pochodzą z praktyk Borisa Cherny'ego, twórcy Claude Code, w wersji dopasowanej do pracy małej firmy.</p>
+      <ul class="loop">
+        <li>plan w todo</li><li class="arrow" aria-hidden="true">→</li>
+        <li>Twoje „tak”</li><li class="arrow" aria-hidden="true">→</li>
+        <li>wykonanie</li><li class="arrow" aria-hidden="true">→</li>
+        <li>dowód, że działa</li><li class="arrow" aria-hidden="true">→</li>
+        <li>lekcja po poprawce</li>
+      </ul>
+      <p><strong>Plan</strong> trafia do pliku <code>tasks/todo.md</code>, zanim Claude cokolwiek zrobi. <strong>Lekcja</strong> trafia do <code>tasks/lessons.md</code> po każdej Twojej poprawce, więc ten sam błąd nie wraca.</p>
+    </div>
+    <div class="card">
+      <h3>Przy ważnej decyzji pytaj trzy modele</h3>
+      <p>Polecenie <code>/druga-opinia</code> zadaje to samo pytanie Codexowi i Grokowi, niezależnie, a Claude porównuje odpowiedzi ze swoją.</p>
+      <ul>
+        <li><strong>Kiedy:</strong> wycena, umowa, ważny mail, większy zakup, plan działania.</li>
+        <li><strong>Czego szukać:</strong> miejsc, w których modele się różnią. Tam jest ryzyko.</li>
+        <li><strong>Czego nie wysyłać:</strong> haseł i danych osobowych klientów.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Hasła w sejfie, wiedza w plikach</h3>
+      <ul>
+        <li><strong>Hasła</strong> tylko w Bitwardenie. W notatkach piszesz, gdzie leżą, nigdy co zawierają.</li>
+        <li><strong>Kim jesteś i jak pracujecie:</strong> <code>CLAUDE.md</code>.</li>
+        <li><strong>Co teraz i co dalej:</strong> <code>tasks/todo.md</code> i <code>STAN.md</code> projektu.</li>
+        <li><strong>Koniec dłuższej pracy:</strong> <code>/handoff</code>. Nowa rozmowa zaczyna dokładnie tam, gdzie skończyła poprzednia.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-pulapki">
+  <div class="sec-head">
+    <p class="eyebrow">Pułapki</p>
+    <h2 id="h-pulapki">Na tym poślizgnęliśmy się sami</h2>
+    <p>Każda z tych rzeczy kosztowała nas kilka godzin. Zestaw je omija, ale dobrze o nich wiedzieć.</p>
+  </div>
+  <div class="traps">
+    <div class="trap"><h3>Rozmowa w złym folderze</h3><p>Claude czyta CLAUDE.md z folderu, w którym go otwarto. Otwarty gdzie indziej nie wie, kim jesteś. Zawsze zaczynaj w folderze pracy albo w folderze projektu.</p></div>
+    <div class="trap"><h3>Program „znika” po instalacji</h3><p>W aplikacji Claude na Windows polecenia działają w odizolowanym pojemniku. Dlatego instalacje uruchamiasz sam, dwuklikiem w plik, który przygotuje Claude.</p></div>
+    <div class="trap"><h3>Logowania wygasają po cichu</h3><p>Gdy coś nagle przestaje działać, najczęściej wygasło logowanie. W notatce „Mój zestaw AI” masz tabelę: jak sprawdzić i jak zalogować ponownie.</p></div>
+    <div class="trap"><h3>Dokument Google to nie plik</h3><p>W folderze Dysku Dokumenty i Arkusze Google są tylko skrótami. Ich treść Claude czyta przez łącznik Dysku albo przez rclone.</p></div>
+    <div class="trap"><h3>Dwa komputery naraz</h3><p>Folder otwarty w Obsidianie na dwóch komputerach jednocześnie produkuje kopie „konflikt”. Zamknij na jednym, zanim otworzysz na drugim.</p></div>
+    <div class="trap"><h3>Kod na Dysku Google</h3><p>Projekty z kodem to tysiące drobnych plików. Na Dysku synchronizują się wolno i potrafią się uszkodzić. Notatki na Dysk, kod do osobnego folderu i na GitHub.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-dalej">
+  <div class="sec-head">
+    <p class="eyebrow">Co dalej</p>
+    <h2 id="h-dalej">Gdy zestaw już pracuje</h2>
+    <p>Tych rzeczy zestaw nie instaluje. To naturalne kolejne kroki, gdy podstawy wejdą w nawyk.</p>
+  </div>
+  <ul class="next">
+    <li><strong>Claude w telefonie</strong><span>Aplikacja Claude z tym samym kontem. Możesz zlecić zadanie w drodze i dokończyć przy biurku.</span></li>
+    <li><strong>Claude w przeglądarce Chrome</strong><span>Rozszerzenie, dzięki któremu Claude klika po stronach za Ciebie: formularze, panele, zestawienia.</span></li>
+    <li><strong>Wtyczka do Obsidianu</strong><span>Wtyczka społeczności claude-obsidian zamienia notatki w uporządkowaną bazę wiedzy. Wymaga Pythona.</span></li>
+    <li><strong>Własny serwer</strong><span>Claude dostępny całą dobę, automatyzacje, poczta tylko do odczytu na własnych zasadach. Temat na osobne wdrożenie.</span></li>
+  </ul>
+</section>
+
+<footer>
+  <strong>BudujemyAI · Daniel Baranowski</strong>
+  <span>Wdrażanie AI w małych i średnich firmach. Zestaw powstał na naszej codziennej pracy z Claude.</span>
+  <span>Pytania i uwagi: budujemyai.pl · Polecenia instalacji sprawdzone 3 grudnia 2026 r.</span>
+</footer>
+
+</div>
+<script>
+(function () {
+  var btn = document.getElementById('kopiuj');
+  var txt = document.getElementById('wiadomosc');
+  if (!btn || !txt) return;
+  function zaznacz() {
+    var r = document.createRange(); r.selectNodeContents(txt);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  btn.addEventListener('click', function () {
+    var done = function () { btn.textContent = 'Skopiowano'; setTimeout(function () { btn.textContent = 'Kopiuj'; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt.textContent).then(done, function () { zaznacz(); btn.textContent = 'Zaznaczono, naciśnij Ctrl+C'; });
+    } else { zaznacz(); btn.textContent = 'Zaznaczono, naciśnij Ctrl+C'; }
+  });
+})();
+</script>
+<!--BODY-END-->
+</body>
+</html>
