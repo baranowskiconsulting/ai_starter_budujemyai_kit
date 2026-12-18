@@ -2,7 +2,7 @@
 
 Zestaw startowy do pracy z Claude dla właścicieli małych firm i twórców. Wklejasz adres tego repozytorium do swojego Claude Code, a Claude krok po kroku stawia Ci taki sam warsztat, na jakim pracuje autor: własne zasady współpracy, notatki, dyktowanie głosem, sejf na hasła, GitHub i drugie opinie od innych modeli.
 
-Wersja: patrz plik `WERSJA`. Strona z mindmapą i instrukcją: [`strona/index.html`](strona/index.html).
+Wersja: patrz plik `WERSJA`. Strona z mindmapą i instrukcją: **https://aistarter.budujemyai.pl** (źródło: [`strona/index.html`](strona/index.html)).
 
 ## Co będziesz mieć po instalacji
 
