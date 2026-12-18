@@ -155,6 +155,8 @@ section { display: grid; gap: 28px; }
 .btn:hover { filter: brightness(1.08); }
 .btn.ghost { background: transparent; color: var(--steel); box-shadow: inset 0 0 0 2px var(--steel); }
 .btn.ghost:hover { background: var(--steel-soft); filter: none; }
+.btn.autor { flex-direction: column; gap: 1px; padding-block: 4px; line-height: 1.15; }
+.btn.autor small { font: 500 0.7rem var(--font-body); letter-spacing: 0.02em; opacity: 0.85; }
 .top + .wrap .hero { padding-top: 28px; }
 
 /* HERO */
@@ -246,7 +248,9 @@ footer strong { color: var(--fg); font-family: var(--font-display); font-size: 1
 @media (max-width: 860px) {
   .wrap { gap: 56px; }
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: 36px; gap: 28px; }
+  .top { flex-wrap: wrap; }
   .top .btn { flex: 1 1 0; min-width: 0; padding-inline: 10px; text-align: center; }
+  .top .btn.autor { order: 3; flex-basis: 100%; }
   .start, .know, .traps, .next { grid-template-columns: minmax(0, 1fr); }
   .stage { grid-template-columns: minmax(0, 1fr); }
   .map { padding: 14px; }
@@ -259,7 +263,7 @@ footer strong { color: var(--fg); font-family: var(--font-display); font-size: 1
 </head>
 <body>
 <!--BODY-START-->
-<nav class="top" aria-label="Skróty"><a class="btn" href="instrukcja">Instrukcja wizualna</a><a class="btn ghost" href="https://github.com/baranowskiconsulting/ai_starter_budujemyai_kit" target="_blank" rel="noopener">Repo GitHub</a></nav>
+<nav class="top" aria-label="Skróty"><a class="btn ghost autor" href="https://danielbaranowski.pl" target="_blank" rel="noopener"><small>Autor:</small><span>Daniel Baranowski</span></a><a class="btn" href="instrukcja">Instrukcja wizualna</a><a class="btn ghost" href="https://github.com/baranowskiconsulting/ai_starter_budujemyai_kit" target="_blank" rel="noopener">Repo GitHub</a></nav>
 <div class="wrap">
 
 <header class="hero">
