@@ -2,7 +2,7 @@
 
 Zestaw startowy do pracy z Claude dla właścicieli małych firm i twórców. Wklejasz adres tego repozytorium do swojego Claude Code, a Claude krok po kroku stawia Ci taki sam warsztat, na jakim pracuje autor: własne zasady współpracy, notatki, dyktowanie głosem, sejf na hasła, GitHub i drugie opinie od innych modeli.
 
-Wersja: patrz plik `WERSJA`. Strona z mindmapą i instrukcją: **https://aistarter.budujemyai.pl** (źródło: [`strona/index.html`](strona/index.html)).
+Wersja: patrz plik `WERSJA`. Strona z mindmapą i instrukcją: **https://aistarter.budujemyai.pl** (źródło: [`strona/index.html`](strona/index.html)). Instrukcja wizualna krok po kroku: **https://aistarter.budujemyai.pl/instrukcja**.
 
 ## Co będziesz mieć po instalacji
 
@@ -47,7 +47,7 @@ Potem odpowiadaj na pytania. Wrócić do przerwanej instalacji można w dowolnej
 
 Jeśli użytkownik poprosił Cię o instalację tego zestawu:
 
-1. Powiedz mu, co zaraz zrobisz: pobierzesz zestaw (same pliki tekstowe, poniżej 1 MB) do folderu `~/.claude/skills/starter-kit/` i przeczytasz instrukcję. Dodaj, że ten folder to „skill”: polecenie `/starter-kit` będzie odtąd dostępne w każdej rozmowie Claude Code na tym komputerze, dopóki go nie usunie. Poczekaj na zgodę.
+1. Powiedz mu, co zaraz zrobisz: pobierzesz zestaw (pliki tekstowe i grafiki instrukcji, razem ok. 2 MB) do folderu `~/.claude/skills/starter-kit/` i przeczytasz instrukcję. Dodaj, że ten folder to „skill”: polecenie `/starter-kit` będzie odtąd dostępne w każdej rozmowie Claude Code na tym komputerze, dopóki go nie usunie. Poczekaj na zgodę.
 2. Pobierz zestaw:
    - jeśli jest `git`: `git clone https://github.com/baranowskiconsulting/ai_starter_budujemyai_kit "<katalog domowy>/.claude/skills/starter-kit"`;
    - jeśli nie ma: pobierz archiwum `https://github.com/baranowskiconsulting/ai_starter_budujemyai_kit/archive/refs/heads/main.zip`, rozpakuj i przenieś zawartość do tego samego folderu (Windows: `Invoke-WebRequest` + `Expand-Archive`; macOS: `curl -L` + `unzip`).

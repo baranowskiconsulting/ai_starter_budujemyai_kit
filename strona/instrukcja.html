@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://aistarter.budujemyai.pl/instrukcja">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://aistarter.budujemyai.pl/instrukcja">
+<meta property="og:title" content="Instrukcja AI Starter BudujemyAI Kit">
+<meta property="og:description" content="Wizualna instrukcja instalacji zestawu AI Starter BudujemyAI Kit dla osób nietechnicznych: etap po etapie, z rysunkami, gotowymi zdaniami i pomocą, gdy coś pójdzie nie tak.">
+<meta property="og:locale" content="pl_PL">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a5a88'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fbefd6'/%3E%3Cg stroke='%23fbefd6' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M16 11V5M16 27v-6M11 16H5M27 16h-6M12.5 12.5 8 8M24 24l-4.500-4.500M19.500 12.500 24 8M8 24l4.500-4.500'/%3E%3C/g%3E%3C/svg%3E">
+<title>Instrukcja AI Starter BudujemyAI Kit</title>
+<meta name="description" content="Wizualna instrukcja instalacji zestawu AI Starter BudujemyAI Kit dla osób nietechnicznych: etap po etapie, z rysunkami, gotowymi zdaniami i pomocą, gdy coś pójdzie nie tak.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Układ: jeden etap na ekranie, najpierw telefon. Rysunki to białe kartki przypięte do strony.
+   Dwa kolory ról: stal = Claude, bursztyn = Ty. */
+:root {
+  --bg: #f3f5f8; --surface: #ffffff; --surface-2: #e8ecf2; --fg: #141a24; --muted: #566072; --line: #d4dae4;
+  --steel: #2a5a88; --steel-soft: #dfe9f4; --amber: #8f5200; --amber-soft: #fbefd6;
+  --ok: #1d7a4a; --ok-soft: #dff2e7; --stop: #b3261e; --stop-soft: #fbe5e3;
+  --paper: #ffffff; --paper-line: #c9d0db;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  color-scheme: light;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141c; --surface: #161d28; --surface-2: #1d2634; --fg: #e4e9f1; --muted: #9aa5b6; --line: #2a3446;
+    --steel: #86b6e6; --steel-soft: #1b2c40; --amber: #f0b955; --amber-soft: #3a2d12;
+    --ok: #5fcf93; --ok-soft: #15301f; --stop: #ff8a80; --stop-soft: #3a1c1c;
+    --paper: #ffffff; --paper-line: #2a3446; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141c; --surface: #161d28; --surface-2: #1d2634; --fg: #e4e9f1; --muted: #9aa5b6; --line: #2a3446;
+  --steel: #86b6e6; --steel-soft: #1b2c40; --amber: #f0b955; --amber-soft: #3a2d12;
+  --ok: #5fcf93; --ok-soft: #15301f; --stop: #ff8a80; --stop-soft: #3a1c1c;
+  --paper: #ffffff; --paper-line: #2a3446; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 72px;
+}
+img { max-width: 100%; height: auto; display: block; }
+[hidden] { display: none !important; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.9rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.45rem, 4.5vw, 2rem); font-weight: 800; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p, ul, ol { margin: 0; }
+ul, ol { padding-left: 1.25em; display: grid; gap: 8px; }
+a { color: var(--steel); }
+button { font: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--steel); outline-offset: 2px; }
+code { font-family: var(--font-mono); font-size: 0.88em; background: var(--surface-2); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--steel); }
+.muted { color: var(--muted); }
+
+/* PASEK ETAPÓW */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 8px max(16px, env(safe-area-inset-left, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.chips { display: flex; gap: 6px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; padding: 2px 0 6px; margin: 0; list-style: none; max-width: 860px; margin-inline: auto; scrollbar-width: thin; }
+.chips li { flex: none; scroll-snap-align: center; }
+.chips a { display: block; text-decoration: none; font: 600 0.84rem var(--font-body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
+.chips a[aria-current="true"] { background: var(--steel); border-color: var(--steel); color: var(--bg); }
+.chips a.done::before { content: "✓ "; color: var(--ok); }
+.chips a[aria-current="true"].done::before { color: inherit; }
+
+/* WIDOK */
+main { max-width: 860px; margin: 0 auto; }
+.view { display: grid; gap: 28px; padding-top: 28px; }
+.head { display: grid; gap: 12px; }
+.lead { font-size: 1.12rem; color: var(--muted); }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.pill { font: 600 0.78rem var(--font-mono); padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.pill.opt { border-style: dashed; color: var(--muted); }
+.pill.all { background: var(--ok-soft); border-color: transparent; color: var(--ok); }
+.block { display: grid; gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 12px; min-width: 0; }
+.note { background: var(--steel-soft); border-radius: 12px; padding: 12px 16px; font-size: 0.97rem; }
+.stop { background: var(--stop-soft); border-left: 4px solid var(--stop); border-radius: 8px; padding: 12px 16px; display: grid; gap: 6px; }
+.stop strong { color: var(--stop); }
+
+/* RYSUNKI */
+figure { margin: 0; display: grid; gap: 10px; }
+.sheet { background: var(--paper); border: 1px solid var(--paper-line); border-radius: 10px; padding: 8px; box-shadow: 0 1px 0 var(--paper-line); }
+.sheet img { width: 100%; border-radius: 4px; }
+figcaption { font-size: 0.95rem; color: var(--muted); display: grid; gap: 6px; }
+.legend { list-style: none; padding: 0; display: grid; gap: 6px; counter-reset: lg; color: var(--fg); }
+.legend li { counter-increment: lg; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; align-items: start; }
+.legend li::before { content: counter(lg); width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--fg); font: 600 0.8rem var(--font-mono); display: grid; place-items: center; margin-top: 2px; }
+.real .sheet { padding: 6px; }
+.real-tag { justify-self: start; font: 600 0.72rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ok); background: var(--ok-soft); border-radius: 999px; padding: 3px 10px; }
+.gallery { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* KROKI: TY / CLAUDE */
+.steps { list-style: none; padding: 0; display: grid; gap: 8px; counter-reset: st; }
+.steps li { counter-increment: st; display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.who { font: 600 0.72rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; border-radius: 6px; padding: 4px 0; text-align: center; margin-top: 2px; }
+.who.ty { background: var(--amber-soft); color: var(--amber); }
+.who.cl { background: var(--steel-soft); color: var(--steel); }
+
+/* TABELE */
+.tbl { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 0.95rem; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font: 600 0.72rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); background: var(--surface-2); }
+td.write { min-width: 130px; height: 44px; background: repeating-linear-gradient(to bottom, transparent 0 30px, var(--line) 30px 31px); }
+
+/* ZDANIA DO SKOPIOWANIA */
+.say { list-style: none; padding: 0; display: grid; gap: 8px; }
+.say li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; background: var(--amber-soft); border-radius: 12px; padding: 10px 12px 10px 16px; }
+.say li span { min-width: 0; overflow-wrap: anywhere; }
+.copy { font: 600 0.82rem var(--font-body); color: var(--bg); background: var(--fg); border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer; min-height: 40px; }
+
+/* LISTY: DZIAŁA / KŁOPOTY */
+.ok-list { list-style: none; padding: 0; }
+.ok-list li { padding-left: 30px; position: relative; }
+.ok-list li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--ok-soft); color: var(--ok); font-weight: 700; display: grid; place-items: center; font-size: 0.85rem; margin-top: 3px; }
+dl.fix { margin: 0; display: grid; gap: 10px; }
+dl.fix div { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 2px; }
+dl.fix dt { font-weight: 600; }
+dl.fix dd { margin: 0; color: var(--muted); }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+summary { cursor: pointer; font-weight: 600; }
+details > div { display: grid; gap: 10px; padding-top: 10px; }
+.tree { font-family: var(--font-mono); font-size: 0.86rem; line-height: 1.7; background: var(--surface-2); border-radius: 10px; padding: 12px 14px; overflow-x: auto; margin: 0; white-space: pre; }
+
+/* POSTĘP */
+.progress { list-style: none; padding: 0; display: grid; gap: 6px; }
+.progress label { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; cursor: pointer; }
+.progress input { width: 22px; height: 22px; accent-color: var(--ok); }
+.progress small { font: 400 0.78rem var(--font-mono); color: var(--muted); }
+.sittings { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* DALEJ / WSTECZ */
+.pager { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 20px; }
+.pager a { text-decoration: none; font-weight: 600; border-radius: 12px; padding: 12px 18px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); min-height: 48px; display: inline-flex; align-items: center; }
+.pager a.next { background: var(--steel); border-color: var(--steel); color: var(--bg); margin-left: auto; }
+footer { max-width: 860px; margin: 48px auto 0; border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); font-size: 0.92rem; display: grid; gap: 4px; }
+footer strong { color: var(--fg); font-family: var(--font-display); }
+
+@media (max-width: 640px) {
+  body { font-size: 16.5px; }
+  .gallery, .sittings { grid-template-columns: minmax(0, 1fr); }
+  .steps li { grid-template-columns: 64px minmax(0, 1fr); gap: 10px; }
+  .say li { grid-template-columns: minmax(0, 1fr); }
+  .copy { justify-self: start; }
+}
+</style>
+</head>
+<body>
+
+<nav class="bar" aria-label="Etapy instrukcji">
+  <ul class="chips" id="chips"></ul>
+</nav>
+
+<main id="main">
+
+<!-- START -->
+<section class="view" id="v-start" data-view="start">
+  <div class="head">
+    <p class="eyebrow">AI Starter BudujemyAI Kit · instrukcja krok po kroku</p>
+    <h1>Postaw swój warsztat z AI. Spokojnie, etap po etapie.</h1>
+    <p class="lead">Ta strona prowadzi Cię przez całą instalację zestawu. Nie musisz znać się na komputerach. Wklejasz jedną wiadomość do Claude, a potem odpowiadasz na pytania. Tutaj zobaczysz, co Cię czeka, co jest normalne i co robić, gdy coś zaskoczy.</p>
+  </div>
+  <figure>
+    <div class="sheet"><img src="img/00-okladka.webp" width="1600" height="1062" alt="Rysunek: osoba siedzi przy biurku z laptopem, obok stoi mały robot pomocnik i macha. Na ścianie wisi tablica z siedmioma narzędziami: kartka z ołówkiem, sejf, chmura z notesem, mikrofon, folder z zegarem, trzy dymki, pałeczka sztafetowa."></div>
+    <figcaption>Ty, Claude i siedem narzędzi, które zestaw ustawia za Ciebie.</figcaption>
+  </figure>
+  <div class="note"><strong>Najważniejsza zasada:</strong> jeśli Claude mówi inaczej niż ta strona, słuchaj Claude. On widzi Twój komputer i dopasowuje kroki. Strona pokazuje typowy przebieg na Windows 11 z aplikacją Claude.</div>
+
+  <div class="block">
+    <h2>Trzy spokojne posiedzenia</h2>
+    <p class="muted">Całość to około trzech godzin. Nie rób tego naraz. Po każdym etapie możesz przerwać i wrócić innego dnia.</p>
+    <div class="sittings">
+      <div class="card"><h3>Posiedzenie 1</h3><p>Przygotowanie i etapy 0–2: rozpoznanie, Twoje zasady, sejf na hasła.</p><p class="muted">ok. 1 godziny</p></div>
+      <div class="card"><h3>Posiedzenie 2</h3><p>Etapy 3–4: notatki z kopią w chmurze, poczta w Claude, dyktowanie.</p><p class="muted">ok. 1 godziny</p></div>
+      <div class="card"><h3>Posiedzenie 3</h3><p>Etapy 5–8: projekty, drugie opinie, nawyki i próba całości.</p><p class="muted">ok. 1 godz. 15 min, krócej, jeśli pominiesz etapy 5 i 6</p></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>Twój postęp</h2>
+    <p class="muted">Odhaczaj etapy po zakończeniu. Lista jest zapamiętana tylko w tej przeglądarce na tym urządzeniu. Pewne źródło to zawsze Claude: zapytaj go „Na którym etapie instalacji jestem?”.</p>
+    <ul class="progress" id="progress"></ul>
+  </div>
+</section>
+
+<!-- ZANIM ZACZNIESZ -->
+<section class="view" id="v-zanim" data-view="zanim" hidden>
+  <div class="head">
+    <p class="eyebrow">Przygotowanie · ok. 20 minut</p>
+    <h2>Zanim zaczniesz</h2>
+    <p class="lead">Cztery rzeczy do przygotowania, jedna wiadomość do wklejenia i kilka okien, których nie trzeba się bać.</p>
+  </div>
+
+  <figure>
+    <div class="sheet"><img loading="lazy" src="img/a1-czego-potrzebujesz.webp" width="1600" height="1062" alt="Rysunek z czterema ponumerowanymi rzeczami: laptop, karta z gwiazdką, koperta z chmurą, zegar z trzema kartkami kalendarza."></div>
+    <figcaption><ol class="legend">
+      <li><span><strong>Komputer z Windows 11</strong>, na którym możesz instalować programy. Najlepiej własny. Na komputerze firmowym z blokadami zrobisz tylko część. (Mac: instrukcje istnieją, ale nie były jeszcze sprawdzone w praktyce.)</span></li>
+      <li><span><strong>Płatny plan Claude</strong> (Pro, Max albo Team). Część Claude, której używa zestaw, nie działa na planie bezpłatnym.</span></li>
+      <li><span><strong>Konto Google</strong> (zwykły Gmail wystarczy). Na nim będzie kopia Twoich notatek.</span></li>
+      <li><span><strong>Czas:</strong> trzy posiedzenia po około godzinie. I telefon pod ręką, bo przyda się w etapie 2.</span></li>
+    </ol></figcaption>
+  </figure>
+
+  <div class="block">
+    <h3>Ile to kosztuje</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Co</th><th>Koszt</th><th>Kiedy</th></tr></thead>
+      <tbody>
+        <tr><td>Plan Claude (Pro, Max albo Team)</td><td><strong>płatny, obowiązkowy</strong></td><td>przed startem</td></tr>
+        <tr><td>Konto Google, Bitwarden, Obsidian, Handy, GitHub</td><td>bezpłatne</td><td>etapy 2–5</td></tr>
+        <tr><td>ChatGPT i abonament xAI / X</td><td>płatne, <strong>dodatkowe</strong></td><td>tylko etap 6; możesz go pominąć</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted">Zestaw niczego nie kupuje. Płacisz tylko tam, gdzie sam wybierzesz plan i sam podasz kartę. Ceny planów sprawdź na stronie dostawcy, bo się zmieniają.</p>
+  </div>
+
+  <div class="block">
+    <h3>Karta kont: przepisz na kartkę i uzupełniaj długopisem</h3>
+    <p class="muted">W trakcie instalacji pojawi się kilka kont. Łatwo się pogubić, które hasło jest do czego. Ta karta mówi tylko, <strong>gdzie</strong> leży hasło. Samych haseł tu nie wpisuj.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Konto</th><th>Jaki e-mail</th><th>Gdzie leży hasło</th><th>Gdzie kod odzyskiwania</th></tr></thead>
+      <tbody>
+        <tr><td>Google</td><td class="write"></td><td class="write"></td><td class="write"></td></tr>
+        <tr><td>Claude</td><td class="write"></td><td class="write"></td><td class="write"></td></tr>
+        <tr><td>Bitwarden (etap 2)</td><td class="write"></td><td>kartka w domu</td><td>ta sama kartka</td></tr>
+        <tr><td>GitHub (etap 5)</td><td class="write"></td><td>Bitwarden</td><td>Bitwarden</td></tr>
+        <tr><td>ChatGPT, X (etap 6)</td><td class="write"></td><td>Bitwarden</td><td>Bitwarden</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="block">
+    <h3>Jak otworzyć Claude i wkleić pierwszą wiadomość</h3>
+    <figure>
+      <div class="sheet"><img loading="lazy" src="img/a3-pierwsza-wiadomosc.webp" width="1600" height="1062" alt="Szkic prostego okna rozmowy z trzema ponumerowanymi strzałkami: do ikony folderu u góry, do pola tekstowego na dole i do przycisku wysyłania."></div>
+      <figcaption><p>Szkic poglądowy. Twoje okno może wyglądać trochę inaczej.</p><ol class="legend">
+        <li><span>Otwórz aplikację Claude i przejdź do zakładki <strong>Code</strong>. Poprosi o wybór folderu: na początek wskaż dowolny, np. <strong>Dokumenty</strong>. Swój właściwy folder pracy dostaniesz w etapie 1.</span></li>
+        <li><span>Kliknij w pole wiadomości i wklej tekst z ramki poniżej (<strong>Ctrl+V</strong>).</span></li>
+        <li><span>Wyślij (klawisz <strong>Enter</strong>). Claude powie, co pobiera i dokąd, i poczeka na Twoją zgodę.</span></li>
+      </ol></figcaption>
+    </figure>
+    <ul class="say"><li><span id="msg1">Przeprowadź mnie przez instalację zestawu z repozytorium https://github.com/baranowskiconsulting/ai_starter_budujemyai_kit etap po etapie. Pytaj mnie przed każdą zmianą na komputerze.</span><button class="copy" type="button" data-copy="msg1">Kopiuj</button></li></ul>
+    <p class="muted">Aplikację Claude pobierzesz ze strony claude.ai/download. Jeśli nie masz jeszcze konta albo planu, załóż je tam przed startem.</p>
+  </div>
+
+  <div class="block">
+    <h3>Tak wygląda każda instalacja programu</h3>
+    <figure class="real"><div class="sheet"><picture><source media="(max-width: 640px)" srcset="img/s-pobrane-ekran.webp" width="1200" height="758"><img loading="lazy" src="img/s-pobrane.webp" width="1600" height="1062" alt="Zrzut ekranu: okno Eksploratora plików z folderem Pobrane, w którym leży plik Zainstaluj-Obsidian."></picture></div><figcaption><span class="real-tag">Prawdziwy ekran</span><p>Folder Pobrane z plikiem, który przygotował Claude. Zrzut zrobiony na folderze pokazowym, dlatego jest w nim tylko jeden plik.</p><ol class="legend"><li><span>Plik o nazwie zaczynającej się od <strong>Zainstaluj</strong>. Kliknij go <strong>dwa razy</strong>.</span></li></ol><p>Stan na grudzień 2026. Wygląd programu może się zmienić.</p></figcaption></figure>
+    <figure>
+      <div class="sheet"><img loading="lazy" src="img/a2-przebieg-instalacji.webp" width="1600" height="1062" alt="Cztery kroki połączone strzałkami: robot z dymkiem z paczką i pytajnikiem, osoba z dymkiem TAK, folder z plikiem i myszką, robot z lupą nad laptopem i znakiem zatwierdzenia."></div>
+      <figcaption><ol class="legend">
+        <li><span><strong>Claude mówi</strong>, co chce zainstalować, skąd to pochodzi i po co.</span></li>
+        <li><span><strong>Ty odpowiadasz „tak”</strong> albo „pomiń”. Bez Twojego „tak” nic się nie instaluje.</span></li>
+        <li><span>Claude przygotowuje mały plik w folderze <strong>Pobrane</strong>. Otwierasz ten folder i klikasz plik <strong>dwa razy</strong>. Gdy okno skończy, wracasz do Claude i piszesz „zrobione”.</span></li>
+        <li><span><strong>Claude sprawdza</strong>, czy program naprawdę działa, i pokazuje Ci wynik.</span></li>
+      </ol></figcaption>
+    </figure>
+  </div>
+
+  <div class="block">
+    <h3>Te okna są normalne</h3>
+    <p class="muted">Zobaczysz je kilka razy. Żadne nie oznacza, że coś zepsułeś. Rysunki są poglądowe.</p>
+    <figure class="real"><div class="sheet"><picture><source media="(max-width: 640px)" srcset="img/s-czarne-okno-ekran.webp" width="1200" height="758"><img loading="lazy" src="img/s-czarne-okno.webp" width="1600" height="1062" alt="Zrzut ekranu: czarne okno z białym tekstem: Instaluje Obsidian, źródło winget; na końcu Koniec, wróć do Claude i napisz zrobione, Press any key to continue."></picture></div><figcaption><span class="real-tag">Prawdziwy ekran</span><p>Czarne okno po dwukliku w plik. To zrzut pliku pokazowego, który niczego nie instaluje; prawdziwy instalator wypisuje więcej tekstu.</p><ol class="legend"><li><span>Na górze widać, <strong>co</strong> jest instalowane i <strong>skąd</strong>.</span></li><li><span>Na końcu napis <strong>Koniec</strong> i prośba o naciśnięcie dowolnego klawisza („Press any key to continue”). Naciśnij np. spację i wróć do Claude.</span></li></ol><p>Stan na grudzień 2026. Wygląd programu może się zmienić.</p></figcaption></figure>
+    <div class="gallery">
+      <figure><div class="sheet"><img loading="lazy" src="img/n1-czarne-okno.webp" width="1600" height="1062" alt="Rysunek czarnego okna z białymi liniami i paskiem postępu; obok spokojna osoba z herbatą."></div>
+        <figcaption><strong>Czarne okno z białym tekstem.</strong> To instalator przy pracy. Poczekaj, aż napisze „Koniec” albo poprosi o naciśnięcie dowolnego klawisza (po angielsku: „Press any key to continue”). Tekst przewija się szybko i nie trzeba go czytać.</figcaption></figure>
+      <figure><div class="sheet"><img loading="lazy" src="img/n2-pytanie-systemu.webp" width="1600" height="1062" alt="Po lewej okienko z tarczą i dwoma przyciskami, po prawej to samo okienko schowane za innym oknem i migająca ikona na pasku zadań."></div>
+        <figcaption><ol class="legend"><li><span><strong>Pytanie Windows</strong> zaczynające się od „Czy chcesz zezwolić tej aplikacji…”. Pojawia się przy instalacji programów. Jeśli Claude uprzedził, że zaraz wyskoczy, kliknij <strong>Tak</strong>.</span></li><li><span>Czasem to okno <strong>chowa się za innymi</strong>. Wtedy na pasku na dole ekranu miga ikona z tarczą: kliknij ją.</span></li></ol></figcaption></figure>
+      <figure><div class="sheet"><img loading="lazy" src="img/n3-ekran-zgody.webp" width="1600" height="1062" alt="Okienko z trzema wierszami: koperta, kalendarz, chmura, oraz dwoma przyciskami; osoba ogląda wiersze przez lupę."></div>
+        <figcaption><strong>Ekran zgody Google.</strong> Gdy łączysz Claude z pocztą, kalendarzem i Dyskiem, Google pokazuje listę tego, na co pozwalasz. Przeczytaj ją spokojnie. Zobaczysz tam także wysyłanie poczty: Claude potrafi wysyłać, ale Twoje zasady każą mu zawsze najpierw pokazać treść i poczekać na „tak”.</figcaption></figure>
+      <figure><div class="sheet"><img loading="lazy" src="img/n4-pytanie-o-pozwolenie.webp" width="1600" height="1062" alt="Robot trzyma kartkę z pytajnikiem; osoba naciska pierwszy z dwóch przycisków: pojedyncze zatwierdzenie; drugi przycisk ma zatwierdzenie ze strzałką powtarzania."></div>
+        <figcaption><ol class="legend"><li><span><strong>Pytanie Claude o pozwolenie.</strong> Claude pyta, zanim uruchomi polecenie albo zapisze plik. Wybieraj <strong>zgodę jednorazową</strong>.</span></li><li><span>Zgody „na zawsze” nie musisz włączać. Lepiej widzieć, co się dzieje.</span></li></ol></figcaption></figure>
+    </div>
+  </div>
+
+  <div class="stop">
+    <strong>Stop. Tu nie klikaj i nie wpisuj.</strong>
+    <ul>
+      <li>Nigdy nie wpisuj hasła do rozmowy z Claude. Hasła wpisujesz tylko w przeglądarce, na stronie danej usługi.</li>
+      <li>Jeśli wyskoczy formularz karty płatniczej, którego się nie spodziewałeś, zamknij go i zapytaj Claude, skąd się wziął.</li>
+      <li>Jeśli Claude chce zainstalować coś, czego nie ma na liście etapów, zapytaj „po co to?” i odmów, jeśli odpowiedź Cię nie przekonuje.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ETAPY 0–8: wypełnia skrypt -->
+<div id="stages"></div>
+
+<!-- PO INSTALACJI -->
+<section class="view" id="v-po" data-view="po" hidden>
+  <div class="head">
+    <p class="eyebrow">Po instalacji</p>
+    <h2>Jak pracować z zestawem na co dzień</h2>
+    <p class="lead">Narzędzia to połowa. Druga połowa to kilka prostych nawyków.</p>
+  </div>
+  <figure>
+    <div class="sheet"><img loading="lazy" src="img/c-dzien.webp" width="1600" height="1062" alt="Trzy kroki: laptop z otwartym folderem i kawą, osoba mówiąca do mikrofonu, robot z listą kontrolną."></div>
+    <figcaption><ol class="legend">
+      <li><span>Otwórz Claude <strong>w swoim folderze pracy</strong> (zakładka Code → Twój folder). Tylko wtedy Claude wie, kim jesteś.</span></li>
+      <li><span><strong>Podyktuj</strong>, co chcesz zrobić: kontekst, zadanie, format, po czym poznasz, że dobre.</span></li>
+      <li><span>Przy większym zadaniu Claude <strong>pokaże plan</strong> i poczeka na Twoje „tak”.</span></li>
+    </ol></figcaption>
+  </figure>
+  <div class="block">
+    <h3>Siedem nawyków</h3>
+    <ol>
+      <li>Dyktuję polecenie w czterech częściach.</li>
+      <li>Przy większym zadaniu najpierw plan i moje „tak”.</li>
+      <li>Proszę o dowód: „pokaż, jak sprawdziłeś, że działa”.</li>
+      <li>Poprawiam raz. Claude zapisuje regułę, żeby błąd nie wrócił.</li>
+      <li>Przy ważnej decyzji proszę o drugą opinię.</li>
+      <li>Na koniec dłuższej pracy wpisuję <code>/handoff</code>.</li>
+      <li>Folder pracy otwieram na jednym komputerze naraz.</li>
+    </ol>
+  </div>
+  <div class="block">
+    <h3>Gdy coś nagle przestanie działać</h3>
+    <p class="muted">Najczęściej wygasło logowanie. To normalne, zdarza się co kilka tygodni. W swoim folderze masz notatkę „Mój zestaw AI” z tą samą tabelą.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Co nie działa</th><th>Co zrobić</th></tr></thead>
+      <tbody>
+        <tr><td>Claude prosi o logowanie</td><td>Zaloguj się w oknie aplikacji.</td></tr>
+        <tr><td>Claude nie widzi poczty albo kalendarza</td><td>W Claude: „+” → Łączniki → połącz ponownie.</td></tr>
+        <tr><td>Nie wysyła na GitHub</td><td>Powiedz: „Sprawdź logowanie do GitHuba i przeprowadź mnie przez ponowne logowanie”.</td></tr>
+        <tr><td>Druga opinia nie odpowiada</td><td>Powiedz: „Sprawdź logowanie Codexa i Groka”.</td></tr>
+        <tr><td>Handy nie wkleja tekstu</td><td>Sprawdź, czy ikona Handy jest przy zegarze. Jeśli nie, uruchom Handy z menu Start.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- KOŁO RATUNKOWE -->
+<section class="view" id="v-pomoc" data-view="pomoc" hidden>
+  <div class="head">
+    <p class="eyebrow">Koło ratunkowe</p>
+    <h2>Utknąłem. Co teraz?</h2>
+    <p class="lead">Prawie każdą sytuację rozwiąże jedno z tych zdań. Skopiuj i wklej do Claude.</p>
+  </div>
+  <ul class="say" id="rescue"></ul>
+  <div class="block">
+    <h3>Pokaż Claude swój ekran</h3>
+    <ol>
+      <li>Naciśnij razem <strong>klawisz Windows + Shift + S</strong>. Ekran lekko ściemnieje.</li>
+      <li>Zaznacz myszką fragment ekranu, który Cię niepokoi.</li>
+      <li>Kliknij w pole wiadomości Claude i wklej (<strong>Ctrl+V</strong>). Dopisz: „Co to jest i co mam kliknąć?”.</li>
+    </ol>
+    <p class="muted">Zanim wyślesz zrzut, sprawdź, czy nie widać na nim hasła.</p>
+  </div>
+  <div class="block">
+    <h3>To też jest normalne</h3>
+    <dl class="fix">
+      <div><dt>Claude napisał, że limit na dziś się skończył</dt><dd>Nic się nie zepsuło. Plan Claude ma limit pracy na kilka godzin. Wróć później i wklej zdanie „Kontynuuj instalację zestawu startowego”.</dd></div>
+      <div><dt>Rozmowa zrobiła się bardzo długa i Claude zaczął się mylić</dt><dd>Otwórz nową rozmowę i wklej to samo zdanie. Postęp jest zapisany w pliku, nie w rozmowie.</dd></div>
+      <div><dt>Zamknąłem aplikację w połowie etapu</dt><dd>Otwórz ją ponownie i wklej to samo zdanie. Claude sprawdzi, co już jest zrobione.</dd></div>
+      <div><dt>Wkleiłem hasło do rozmowy</dt><dd>Zdarza się. Zmień to hasło na stronie usługi i zapisz nowe w sejfie.</dd></div>
+      <div><dt>Nie wiem, czy coś zepsułem</dt><dd>Zapytaj Claude: „Sprawdź, czy wszystko, co zainstalowaliśmy, działa”. Każdy etap ma też opis „Jak cofnąć”.</dd></div>
+    </dl>
+  </div>
+  <p class="muted">Jeśli nic nie pomaga: napisz do autora zestawu przez stronę budujemyai.pl. Dołącz zdanie od Claude o tym, co próbowaliście.</p>
+</section>
+
+<!-- SŁOWNICZEK -->
+<section class="view" id="v-slownik" data-view="slownik" hidden>
+  <div class="head">
+    <p class="eyebrow">Słowniczek</p>
+    <h2>Słowa, które usłyszysz od Claude</h2>
+  </div>
+  <dl class="fix" id="glossary"></dl>
+</section>
+
+</main>
+
+<footer>
+  <span><a href="./">← Strona zestawu</a></span>
+  <strong>BudujemyAI · Daniel Baranowski</strong>
+  <span>Wdrażanie AI w małych i średnich firmach. Instrukcja do zestawu AI Starter BudujemyAI Kit w wersji 0.1.1.</span>
+  <span>Rysunki są poglądowe. Opis dotyczy Windows 11 z aplikacją Claude; stan na grudzień 2026 r. Pytania: budujemyai.pl</span>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var KROK = 'Kontynuuj instalację zestawu startowego. Na którym etapie jestem?';
+
+  /* ---------- TREŚĆ ETAPÓW ---------- */
+  var ETAPY = [
+  { nr: 0, tytul: 'Rozpoznanie', czas: 'ok. 10 min', dlaKazdego: true,
+    poCo: 'Claude sprawdza, jaki masz komputer i co już jest na nim zainstalowane. Niczego nie zmienia i niczego nie instaluje.',
+    rys: [{ plik: 'e0-rozpoznanie', alt: 'Robot ogląda laptop przez lupę, drugą rękę trzyma za plecami. Obok lista kontrolna i przekreślone narzędzia. Osoba patrzy spokojnie.', podpis: 'Na tym etapie Claude tylko patrzy. Narzędzia zostają w skrzynce.' }],
+    przygotuj: ['Nic nie trzeba instalować.', 'Warto wiedzieć: jaki masz plan Claude, czy komputer jest Twój własny, czy masz płatny ChatGPT albo X.'],
+    kroki: [
+      ['cl', 'Mówi w kilku zdaniach, jak będzie wyglądać instalacja i że haseł nie wpisuje się do rozmowy.'],
+      ['cl', 'Prosi o pozwolenie na kilka poleceń sprawdzających. One tylko odczytują informacje.'],
+      ['ty', 'Klikasz zgodę jednorazową.'],
+      ['cl', 'Zadaje siedem pytań: czy komputer jest Twój, czy możesz instalować programy, czy masz zwykły Gmail, jaki masz plan Claude, czy masz płatny ChatGPT albo X, czy masz konto na GitHubie, czy używasz programu do haseł.'],
+      ['ty', 'Odpowiadasz krótko. Nie podajesz haseł ani adresów e-mail.'],
+      ['cl', 'Pokazuje listę wszystkiego, co zestaw może zainstalować, i pyta, które etapy chcesz pominąć.'],
+      ['cl', 'Pyta o zgodę na zapisanie notatki z postępem instalacji. Dzięki niej zawsze wie, na czym skończyliście.']
+    ],
+    ekran: [
+      ['Pytanie Claude o pozwolenie na uruchomienie polecenia', 'Claude chce coś sprawdzić na komputerze.', 'Wybierz zgodę jednorazową.'],
+      ['Długie polecenie z dziwnymi znakami', 'Tak wygląda sprawdzanie. Nie musisz tego rozumieć.', 'Jeśli masz wątpliwość, zapytaj: „Czy to coś zmienia?”.']
+    ],
+    powiedz: ['Czy to polecenie coś zmienia na moim komputerze?', 'Wyjaśnij prościej, jak osobie nietechnicznej.'],
+    dziala: ['Claude podsumował: jaki masz system, co już jest zainstalowane i które etapy robicie.'],
+    klopoty: [
+      ['Komputer jest firmowy albo ma blokady', 'Claude przerwie instalowanie programów i przygotuje krótką notatkę, o co poprosić informatyka. Etapy 1 i 7 da się zrobić bez instalowania.'],
+      ['Nie wiem, jaki mam plan Claude', 'Sprawdź w aplikacji Claude w ustawieniach konta albo po prostu powiedz Claude, że nie wiesz.']
+    ],
+    cofnij: 'Powiedz: „Usuń plik postępu instalacji”. Nic innego nie zostało zmienione.' },
+
+  { nr: 1, tytul: 'Twoje zasady i folder pracy', czas: 'ok. 25 min', dlaKazdego: true,
+    poCo: 'Claude dostaje stałą kartę o Tobie: kim jesteś, co robisz, dla kogo i jak ma z Tobą pracować. Czyta ją na początku każdej rozmowy, więc nie tłumaczysz wszystkiego od nowa.',
+    rys: [
+      { plik: 'e1a-wywiad', alt: 'Trzy części: osoba opowiada (dymki ze sklepem, ludźmi i sercem), robot zapisuje na dużej kartce, kartka ląduje w folderze.', legenda: ['<strong>Ty opowiadasz</strong> o swojej pracy. Możesz pisać swobodnie, bez porządku.', '<strong>Claude porządkuje</strong> to w plik o nazwie <code>CLAUDE.md</code>.', 'Plik trafia do <strong>Twojego folderu pracy</strong>. Od teraz to Twoje miejsce do pracy z Claude.'] },
+      { plik: 'e1b-petla', alt: 'Koło z pięciu stacji połączonych strzałkami: lista, kciuk w górę, robot z trybami, lupa ze znakiem zatwierdzenia, notes z żarówką.', legenda: ['<strong>Plan.</strong> Przy większym zadaniu Claude najpierw pisze plan.', '<strong>Twoje „tak”.</strong> Bez niego nie zaczyna.', '<strong>Wykonanie.</strong>', '<strong>Dowód.</strong> Zanim powie „gotowe”, sprawdza, że działa.', '<strong>Lekcja.</strong> Po Twojej poprawce zapisuje regułę, żeby błąd nie wrócił.'], podpis: 'Tak Claude będzie pracował według Twoich zasad.' }
+    ],
+    przygotuj: ['Nazwa Twojej firmy albo marki.', 'Trzy zadania, które najchętniej oddałbyś Claude, np. posty, odpowiedzi klientom, oferty.'],
+    kroki: [
+      ['cl', 'Zadaje pytania: kim jesteś, czym się zajmujesz, dla kogo, jakie trzy zadania chcesz mu oddawać, jakim językiem pisać, jakie masz obszary pracy, jak Ci tłumaczyć.'],
+      ['ty', 'Odpowiadasz. Nie ma złych odpowiedzi, wszystko można potem poprawić.'],
+      ['cl', 'Streszcza Twoje odpowiedzi i pyta, czy się zgadza.'],
+      ['cl', 'Proponuje nazwę i miejsce folderu oraz listę plików, które w nim utworzy. Czeka na „tak”.'],
+      ['cl', 'Pokazuje cały plik z zasadami i tłumaczy każdą część prostymi słowami.'],
+      ['ty', 'Akceptujesz albo prosisz o zmianę, np. „dopisz, żeby zawsze pytał przed każdą zmianą”.'],
+      ['ty', 'Otwierasz <strong>nową rozmowę w swoim folderze</strong>: zakładka Code → wybór folderu → Twój nowy folder. Pytasz Claude, kim jesteś, i zlecasz jedno proste zadanie.']
+    ],
+    extra: '<details><summary>Zobacz, co będzie w Twoim folderze</summary><div><pre class="tree">Vault Anna/\n  CLAUDE.md             kim jesteś i jak pracujecie\n  Start.md              strona główna notatek\n  Mój zestaw AI.md      co masz i jak tego używać\n  Bitwarden – ściąga.md jak trzymasz hasła\n  00 Inbox/             szybkie notatki\n  01 Treści/            Twoje obszary pracy\n  02 Klienci/\n  03 Oferta/\n  04 Szablony/\n  tasks/todo.md         plany zadań\n  tasks/lessons.md      czego Claude się nauczył</pre><p class="muted">Nazwy folderów z numerami Claude dobierze do Twojej pracy.</p></div></details>',
+    ekran: [
+      ['Okno wyboru folderu', 'Claude pyta, w którym folderze ma pracować.', 'Wskaż folder o nazwie zaczynającej się od „Vault”, ten utworzony przed chwilą.'],
+      ['Plik CLAUDE.md pełen nagłówków po angielsku', 'To Twoje zasady pracy. Nagłówki zostają po angielsku, treść jest po polsku.', 'Poproś: „Wyjaśnij mi każdą część tego pliku”.']
+    ],
+    powiedz: ['Streść w 3 zdaniach, kim jestem i jak mamy pracować.', 'Dopisz do moich zasad: zawsze pytaj mnie przed każdą zmianą.', KROK],
+    dziala: ['Nowa rozmowa otwarta w Twoim folderze poprawnie mówi, kim jesteś i co robisz.', 'Claude wykonał jedno Twoje prawdziwe zadanie: z krótkim planem i sprawdzeniem.'],
+    klopoty: [
+      ['Claude w nowej rozmowie nic o mnie nie wie', 'Rozmowa została otwarta w innym folderze. Wybierz folder zaczynający się od „Vault”.'],
+      ['Polskie litery w plikach wyglądają jak krzaki', 'Powiedz: „Polskie litery w plikach są zepsute, zapisz je poprawnie”.']
+    ],
+    cofnij: 'Usuń folder pracy. Nic poza nim nie powstało.' },
+
+  { nr: 2, tytul: 'Sejf na hasła', czas: 'ok. 20 min', dlaKazdego: true,
+    poCo: 'Zanim założysz kolejne konta, masz jedno bezpieczne miejsce na wszystkie hasła. Pamiętasz tylko jedno hasło, do sejfu. Program nazywa się Bitwarden i jest bezpłatny.',
+    rys: [
+      { plik: 'e2a-sejf', alt: 'Trzy części: zmartwiona osoba nad stosem kluczy i karteczek z pytajnikami; uśmiechnięta osoba z jednym kluczem obok sejfu, w którym klucze wiszą równo; kartka w szufladzie w domu.', legenda: ['<strong>Dziś:</strong> hasła w głowie, na karteczkach, w przeglądarce, często jedno do wszystkiego.', '<strong>Po etapie:</strong> wszystkie hasła w jednym sejfie. Ty pamiętasz tylko hasło główne.', '<strong>Hasło główne</strong> zapisane długopisem na kartce, schowanej w domu. Nie w telefonie i nie w pliku.'] },
+      { plik: 'e2b-gdzie-sejf', alt: 'Trzy rzeczy: okno przeglądarki z tarczą w rogu, telefon z tarczą i odciskiem palca, kartka w szufladzie w domu.', legenda: ['<strong>W przeglądarce:</strong> ikona tarczy u góry. Jednym kliknięciem wpisuje login i hasło.', '<strong>W telefonie:</strong> aplikacja odblokowywana twarzą albo palcem.', '<strong>Na kartce:</strong> hasło główne i kod odzyskiwania. Jedyna kopia.'] }
+    ],
+    ekrany: [
+      { plik: 's-bitwarden-pobieranie', alt: 'strona bitwarden.com/download z odnośnikami Browser extension, Desktop, Web App, Mobile.', podpis: 'Strona, z której pobierasz Bitwardena: bitwarden.com/download. Jest po angielsku.', legenda: ['Wybierz <strong>Browser extension</strong>, czyli rozszerzenie do przeglądarki. Okienko o plikach cookie w rogu możesz zamknąć.'] },
+      { plik: 's-bitwarden-konto', alt: 'formularz Utwórz konto w Bitwardenie z polem Tworzenie konta na ustawionym na bitwarden.eu i polem Adres e-mail.', podpis: 'Zakładanie konta. To najważniejszy ekran tego etapu.', legenda: ['W polu <strong>Tworzenie konta na</strong> ma być <strong>bitwarden.eu</strong>. Jeśli jest bitwarden.com, rozwiń listę i zmień.', 'Wpisz adres e-mail, którego używasz na co dzień, i kliknij <strong>Kontynuuj</strong>.'] }
+    ],
+    przygotuj: ['Telefon.', 'Kartka i długopis.', 'W telefonie aplikacja z kodami logowania, np. Google Authenticator albo Microsoft Authenticator (Claude podpowie, jak ją zainstalować).'],
+    uwaga: 'Ten etap robisz prawie cały sam, w przeglądarce. Claude tłumaczy i czeka. <strong>Sejfu nie widzi i nie powinien.</strong> Nie pokazuj mu haseł ani zrzutów ekranu z sejfu.',
+    kroki: [
+      ['ty', 'W przeglądarce dodajesz rozszerzenie <strong>Bitwarden Password Manager</strong> i klikasz ikonę tarczy → Utwórz konto.'],
+      ['ty', 'Na ekranie logowania wybierasz region <strong>bitwarden.eu</strong>. To serwery w Unii Europejskiej. Regionu nie da się potem zmienić.'],
+      ['ty', 'Wymyślasz hasło główne: 4–5 losowych słów z myślnikami i liczbą. Zapisujesz je <strong>na kartce</strong>.'],
+      ['ty', 'Włączasz logowanie dwuetapowe do sejfu. Kod odzyskiwania dopisujesz na tę samą kartkę.'],
+      ['ty', 'Instalujesz aplikację Bitwarden w telefonie i logujesz się, też z regionem EU.'],
+      ['ty', 'Dodajesz do sejfu dwa pierwsze konta: Google i Claude.'],
+      ['cl', 'Zadaje trzy pytania, na które odpowiadasz tylko „tak” albo „nie”.']
+    ],
+    ekran: [
+      ['„Tworzenie konta na” (przy zakładaniu) albo „Logowanie na” (przy logowaniu)', 'Wybór regionu, lista rozwijana na górze formularza.', 'Wybierz <strong>bitwarden.eu</strong>.'],
+      ['„Hasło główne” albo „Master password”', 'Jedyne hasło, które musisz pamiętać.', 'Wpisz swoje 4–5 słów. Najpierw zapisz je na kartce.'],
+      ['„Logowanie dwuetapowe” albo „Two-step login”', 'Drugie zabezpieczenie: kod z telefonu.', 'Włącz je na stronie vault.bitwarden.eu → Ustawienia → Bezpieczeństwo.']
+    ],
+    powiedz: ['Jestem na ekranie zakładania konta w Bitwardenie. Co mam teraz zrobić?', 'Jak włączyć logowanie dwuetapowe w Bitwardenie? Prowadź mnie po jednym kroku.'],
+    dziala: ['Hasło główne i kod odzyskiwania są zapisane na kartce w domu.', 'Logowanie dwuetapowe do sejfu jest włączone.', 'W sejfie są wpisy Google i Claude.'],
+    klopoty: [
+      ['Nie widzę wyboru regionu', 'To lista rozwijana na górze formularza, nad polem adresu e-mail. W telefonie jest na pierwszym ekranie.'],
+      ['Założyłem konto w złym regionie', 'Działa tak samo. Zostaw, chyba że chcesz zakładać konto od nowa.'],
+      ['Boję się, że zapomnę hasła głównego', 'Dlatego jest kartka. Hasła głównego nie da się odzyskać, więc kartka jest ważna jak klucze do domu.']
+    ],
+    cofnij: 'Konto usuwa się na stronie vault.bitwarden.eu → Ustawienia → Moje konto. Rozszerzenie i aplikację odinstalowujesz jak każde inne.' },
+
+  { nr: 3, tytul: 'Notatki, Dysk Google i poczta', czas: 'ok. 40 min', dlaKazdego: true,
+    poCo: 'Twój folder pracy dostaje kopię w chmurze, a Ty wygodny program do czytania notatek (Obsidian). Claude zyskuje dostęp do poczty, kalendarza i plików, żeby mógł Ci w nich pomagać.',
+    rys: [
+      { plik: 'e3a-dysk', alt: 'Laptop z folderem notatek, chmura z tym samym folderem i strzałkami w obie strony, okno z karteczkami połączonymi liniami.', legenda: ['<strong>Folder pracy na komputerze.</strong> Tu pracuje Claude.', '<strong>Kopia na Dysku Google.</strong> Robi się sama, w tle.', '<strong>Obsidian.</strong> Program, w którym Ty wygodnie czytasz i piszesz te same notatki.'] },
+      { plik: 'e3b-laczniki', alt: 'Robot trzyma trzy kable z wtyczkami prowadzące do koperty, kalendarza i chmury z folderem; osoba trzyma włącznik w pozycji włączonej.', legenda: ['<strong>Poczta (Gmail).</strong> Claude czyta wiadomości i przygotowuje szkice odpowiedzi.', '<strong>Kalendarz.</strong> Claude widzi Twoje terminy.', '<strong>Dysk.</strong> Claude znajduje i czyta Twoje pliki.'], podpis: 'Łączniki włączasz Ty i Ty możesz je w każdej chwili wyłączyć.' }
+    ],
+    ekrany: [
+      { plik: 's-obsidian', alt: 'okno startowe Obsidiana z trzema opcjami: Stwórz nowy sejf, Otwórz folder jako sejf, Połącz z Obsidian Sync.', podpis: 'Pierwsze okno Obsidiana po instalacji.', legenda: ['W wierszu <strong>Otwórz folder jako sejf</strong> kliknij <strong>Otwórz</strong> i wskaż swój folder pracy na Dysku. Nie wybieraj „Stwórz nowy sejf”.'] }
+    ],
+    przygotuj: ['Login do konta Google (masz go już w sejfie).', 'Około 40 minut. Ten etap ma trzy części i każdą można pominąć osobno.'],
+    kroki: [
+      ['cl', 'Mówi, że zainstaluje program „Google Drive na komputer”, i czeka na „tak”.'],
+      ['ty', 'Klikasz dwa razy plik w Pobranych. Potem logujesz się do Google w oknie programu.'],
+      ['cl', 'Kopiuje Twój folder pracy na Dysk, liczy pliki przed i po. Stary folder usuwa dopiero po Twoim „tak”. Może poprosić o otwarcie nowej rozmowy.'],
+      ['ty', 'W Eksploratorze klikasz folder pracy prawym przyciskiem → Dostęp offline → Dostępne offline.'],
+      ['cl', 'Instaluje Obsidian (znów dwuklik w plik).'],
+      ['ty', 'W Obsidianie wybierasz „Otwórz folder jako sejf” i wskazujesz swój folder pracy na Dysku.'],
+      ['ty', 'W Claude klikasz „+” → Łączniki i włączasz Gmail, Google Calendar i Google Drive. Zatwierdzasz ekran zgody Google.'],
+      ['cl', 'Pyta, czy może na próbę odczytać tematy trzech ostatnich wiadomości.']
+    ],
+    ekran: [
+      ['„Open folder as vault” albo „Otwórz folder jako sejf”', 'Obsidian pyta, który folder ma pokazywać. Słowo „sejf” znaczy tu po prostu folder z notatkami, nie Bitwarden.', 'Wskaż swój folder pracy na Dysku.'],
+      ['„Dostęp offline” → „Dostępne offline”', 'Pliki mają leżeć naprawdę na komputerze, nie tylko w chmurze.', 'Zaznacz dla folderu pracy.'],
+      ['Ekran zgody Google z listą uprawnień', 'Pozwalasz Claude na dostęp do poczty, kalendarza i Dysku.', 'Przeczytaj i zatwierdź. Możesz to cofnąć w każdej chwili.']
+    ],
+    extra: '<details><summary>Dla dociekliwych: rclone, czyli Dokumenty Google</summary><div><p>Zwykłe pliki Claude czyta prosto z folderu. Dokumenty i Arkusze Google są tam tylko skrótami. Dodatkowy program <strong>rclone</strong> pozwala Claude czytać ich treść.</p><p>To część dodatkowa. Claude zapyta, czy ją chcesz, i zaproponuje dostęp <strong>tylko do odczytu</strong>. rclone nie czyta poczty; od poczty jest łącznik Gmail.</p></div></details>',
+    stop: 'W poczcie są dane innych ludzi. Ty decydujesz, które wiadomości pokazujesz Claude. Na początek proś tylko o szkice odpowiedzi, bez wysyłania.',
+    powiedz: ['Przygotuj szkic odpowiedzi na ostatnią wiadomość od klienta. Niczego nie wysyłaj.', 'Jakie mam spotkania w tym tygodniu?', 'Zapisz w moim Inboxie notatkę testową, chcę zobaczyć ją w Obsidianie.'],
+    dziala: ['Notatka zapisana przez Claude jest widoczna w Obsidianie.', 'Claude poprawnie podał tematy trzech ostatnich wiadomości i najbliższe wydarzenie z kalendarza.'],
+    klopoty: [
+      ['Obsidian pokazuje pusty sejf', 'Wskazano zły folder. Wybierz ten, w którym leży plik CLAUDE.md.'],
+      ['Claude nie widzi pliku, który ja widzę', 'Plik jest tylko w chmurze. Ustaw folder pracy jako „Dostępne offline”.'],
+      ['Pojawiły się pliki z dopiskiem „konflikt”', 'Folder był otwarty na dwóch komputerach naraz. Zamknij Obsidian na jednym, zanim otworzysz na drugim.'],
+      ['Claude pisze, że nie ma dostępu do poczty', 'W Claude: „+” → Łączniki → połącz ponownie.']
+    ],
+    cofnij: 'Łączniki: „+” → Łączniki → rozłącz. Programy odinstalujesz w ustawieniach Windows. Folder pracy możesz przenieść z powrotem poza Dysk.' },
+
+  { nr: 4, tytul: 'Dyktowanie głosem', czas: 'ok. 15 min', dlaKazdego: true,
+    poCo: 'Zamiast pisać, mówisz. Mówimy trzy do czterech razy szybciej, niż piszemy, a dłuższe polecenie daje lepszy wynik. Program nazywa się Handy, jest bezpłatny i rozpoznaje mowę na Twoim komputerze, bez wysyłania nagrań do internetu.',
+    rys: [
+      { plik: 'e4a-przytrzymaj', alt: 'Trzy kadry: ręka naciska dwa klawisze, osoba mówi do mikrofonu, ręka uniesiona nad klawiaturą i tekst pojawia się w polu.', legenda: ['<strong>Przytrzymaj</strong> skrót, zwykle Ctrl i Spację.', '<strong>Mów</strong> normalnie, pełnymi zdaniami.', '<strong>Puść.</strong> Tekst pojawia się tam, gdzie stoi kursor.'] },
+      { plik: 'e4b-cztery-czesci', alt: 'Osoba mówi; z ust wychodzi dymek z czterech puzzli: pinezka, tarcza, ramka z linijką, flaga ze znakiem zatwierdzenia. Robot słucha.', legenda: ['<strong>Kontekst:</strong> „Piszę do klientki, która od miesiąca nie odpowiada na ofertę”.', '<strong>Zadanie:</strong> „Napisz krótkiego maila z przypomnieniem”.', '<strong>Format:</strong> „Najwyżej pięć zdań, na ty, bez nacisku”.', '<strong>Miara:</strong> „Ma kończyć się jednym konkretnym pytaniem”.'], podpis: 'Dobre polecenie ma cztery części.' }
+    ],
+    ekrany: [
+      { plik: 's-handy', alt: 'okno ustawień Handy, zakładka Ogólne: skrót transkrypcji Left Ctrl + Space, zachowanie skrótu Przytrzymaj, preferowane języki, mikrofon; po lewej menu z pozycją Modele.', podpis: 'Okno ustawień Handy, zakładka „Ogólne”.', legenda: ['<strong>Skrót transkrypcji:</strong> klawisze, które przytrzymujesz, żeby dyktować.', '<strong>Zachowanie skrótu:</strong> ma być <strong>Przytrzymaj</strong>.', '<strong>Preferowane języki:</strong> dodaj polski.', '<strong>Mikrofon:</strong> ten, do którego naprawdę mówisz.', 'Zakładka <strong>Modele</strong>: tam wybierasz Parakeet V3 albo Whisper.'] }
+    ],
+    przygotuj: ['Mikrofon. Wbudowany w laptopa wystarczy.', 'Ciche miejsce na pierwszą próbę.'],
+    kroki: [
+      ['cl', 'Mówi, skąd weźmie Handy, i daje wybór: strona autora albo wbudowany instalator Windows.'],
+      ['ty', 'Klikasz dwa razy plik w Pobranych. Jeśli Windows zapyta o dostęp do mikrofonu, zgadzasz się.'],
+      ['ty', 'W oknie Handy wybierasz model do polskiego: <strong>Parakeet V3</strong> albo <strong>Whisper</strong>. Claude mówi, gdzie kliknąć.'],
+      ['ty', 'Wybierasz mikrofon i skrót. Włączasz uruchamianie razem z komputerem.'],
+      ['ty', 'Klikasz w pole wiadomości Claude, przytrzymujesz skrót, mówisz jedno zdanie, puszczasz.']
+    ],
+    ekran: [
+      ['Model z literami „EN” w nazwie', 'Rozumie tylko angielski.', 'Nie wybieraj. Po polsku wyjdą bzdury.'],
+      ['Mała ikona Handy przy zegarze', 'Program działa w tle i czeka na skrót.', 'Nic nie rób. Tak ma być.']
+    ],
+    powiedz: ['Piszę do klientki, która od miesiąca nie odpowiada na ofertę. Napisz krótkiego maila z przypomnieniem. Najwyżej pięć zdań, na ty, bez nacisku. Ma kończyć się jednym konkretnym pytaniem.'],
+    dziala: ['Podyktowane zdanie pojawiło się w polu wiadomości Claude.', 'Po ponownym uruchomieniu komputera ikona Handy jest przy zegarze.'],
+    klopoty: [
+      ['Nic się nie wkleja', 'Handy nie wkleja do programów uruchomionych „jako administrator”. Spróbuj w zwykłym oknie Claude.'],
+      ['Wkleja się angielski bełkot', 'Wybrany jest model tylko do angielskiego. Zmień na Parakeet V3 albo Whisper.'],
+      ['Skrót robi coś innego, np. zmienia język klawiatury', 'Wybierz w Handy inny skrót.'],
+      ['Nagrywa ciszę', 'W Handy wybrany jest zły mikrofon.']
+    ],
+    cofnij: 'Odinstaluj Handy w ustawieniach Windows.' },
+
+  { nr: 5, tytul: 'GitHub: historia i kopia projektów', czas: 'ok. 20 min', dlaKazdego: false,
+    poCo: 'Ten etap jest dla osób, które będą z Claude budować strony, automatyzacje albo inne projekty. Każdy projekt dostaje historię zmian i prywatną kopię w internecie. Jeśli na razie chcesz tylko pisać i planować z Claude, pomiń go i wróć później.',
+    rys: [
+      { plik: 'e5a-historia', alt: 'Folder na ekranie laptopa, pod nim oś czasu z pięcioma punktami i kartkami, strzałka w górę do chmury z kłódką.', legenda: ['<strong>Folder projektu</strong> na Twoim komputerze.', '<strong>Zapisane wersje.</strong> Do każdej można wrócić, gdy coś się zepsuje.', '<strong>Prywatna kopia</strong> w serwisie GitHub. Widzisz ją tylko Ty.'] },
+      { plik: 'e5b-dwa-miejsca', alt: 'Osoba na rozwidleniu dróg: lewa prowadzi do chmury z notesem, prawa do folderu z trybami i dalej do chmury z kłódką; przekreślona strzałka między folderem z trybami a lewą chmurą.', legenda: ['<strong>Notatki</strong> idą na Dysk Google.', '<strong>Projekty z kodem</strong> idą do osobnego folderu i na GitHub. Nie na Dysk: tam potrafią się uszkodzić.'] }
+    ],
+    przygotuj: ['Odblokowany sejf na hasła.', 'Pomysł na nazwę użytkownika: krótką, bez polskich liter.'],
+    kroki: [
+      ['ty', 'Zakładasz konto na stronie github.com. Hasło tworzysz w sejfie i od razu je tam zapisujesz.'],
+      ['ty', 'Włączasz logowanie dwuetapowe i zapisujesz kody odzyskiwania w sejfie.'],
+      ['ty', 'W ustawieniach konta zaznaczasz ukrywanie adresu e-mail.'],
+      ['cl', 'Instaluje dwa programy pomocnicze (dwa dwukliki w pliki w Pobranych).'],
+      ['ty', 'Klikasz dwa razy plik logowania. Okno pokaże jednorazowy kod i otworzy stronę GitHuba. Wpisujesz tam kod i zatwierdzasz.'],
+      ['cl', 'Zakłada folder na projekty i pyta o zgodę na utworzenie prywatnego projektu próbnego.'],
+      ['ty', 'Otwierasz adres, który poda Claude, i widzisz swój projekt z napisem „Private”.']
+    ],
+    ekran: [
+      ['„Two-factor authentication”', 'Logowanie dwuetapowe.', 'Włącz. Kody odzyskiwania zapisz w sejfie.'],
+      ['„Keep my email addresses private”', 'Ukrywa Twój prywatny adres e-mail.', 'Zaznacz.'],
+      ['„Private” przy nazwie projektu', 'Projekt widzisz tylko Ty.', 'Tak ma być.']
+    ],
+    powiedz: ['Zapisz zmiany i wyślij na GitHub.', 'Załóż z tego nowy prywatny projekt.', 'Pokaż mi historię zmian w tym projekcie, prostymi słowami.'],
+    dziala: ['Na stronie github.com widzisz swój projekt próbny z napisem „Private”.'],
+    klopoty: [
+      ['Strona logowania się nie otworzyła', 'Powiedz Claude. Poda adres i kod, które wpiszesz ręcznie.'],
+      ['Claude pisze, że program „nie jest rozpoznawany”', 'Zamknij i otwórz aplikację Claude, potem wklej zdanie o kontynuowaniu instalacji.']
+    ],
+    cofnij: 'Projekt próbny usuwasz na github.com w jego ustawieniach. Połączenie komputera z kontem Claude wyłączy na Twoją prośbę.' },
+
+  { nr: 6, tytul: 'Drugie opinie: Codex i Grok', czas: 'ok. 30 min', dlaKazdego: false,
+    poCo: 'Przy ważnej decyzji pytasz trzy modele AI, nie jeden. Trzy rzadko mylą się w tym samym miejscu. Ten etap wymaga płatnych kont w ChatGPT i w xAI (X). Jeśli ich nie masz, pomiń go bez żalu: reszta zestawu działa bez niego.',
+    rys: [
+      { plik: 'e6-doradcy', alt: 'Trzy biurka oddzielone ściankami, przy każdym inny robot z własnym dymkiem; z przodu osoba porównuje trzy kartki.', legenda: ['<strong>Claude</strong> zapisuje swoje zdanie jako pierwszy.', '<strong>Codex</strong> (model firmy OpenAI) odpowiada osobno.', '<strong>Grok</strong> (model firmy xAI) odpowiada osobno. Ty dostajesz porównanie: gdzie się zgadzają, gdzie różnią.'] }
+    ],
+    przygotuj: ['Płatne konto ChatGPT (dla Codexa) albo abonament xAI / X (dla Groka). Wystarczy jedno z dwóch.', 'Loginy w sejfie.'],
+    kroki: [
+      ['cl', 'Instaluje Codex (dwuklik w plik w Pobranych).'],
+      ['ty', 'Klikasz dwa razy plik logowania i logujesz się w przeglądarce kontem ChatGPT.'],
+      ['ty', 'Groka instalujesz sam: Claude pokaże stronę producenta z jednym poleceniem. Otwierasz menu Start, wpisujesz „PowerShell”, wklejasz polecenie. Adres w poleceniu ma zaczynać się od <code>https://x.ai/</code>.'],
+      ['ty', 'Logujesz się do Groka w przeglądarce.'],
+      ['cl', 'Zadaje każdemu modelowi pytanie próbne i dodaje polecenie <code>/druga-opinia</code>.'],
+      ['ty', 'W nowej rozmowie wpisujesz <code>/druga-opinia</code> i swoje pytanie.']
+    ],
+    stop: 'Pytanie trafia do firm OpenAI i xAI. Claude zawsze najpierw pokaże Ci jego treść i poczeka na „tak”. Nie wysyłaj haseł ani danych osobowych klientów.',
+    ekran: [
+      ['Niebieskie albo czarne okno „PowerShell”', 'Miejsce, w które wkleja się polecenia.', 'Wklej polecenie ze strony producenta i naciśnij Enter.'],
+      ['Tabela z trzema wierszami: Claude, Codex, Grok', 'Wynik drugiej opinii.', 'Patrz, gdzie odpowiedzi się różnią. Tam jest ryzyko.']
+    ],
+    powiedz: ['/druga-opinia Czy lepiej wysyłać newsletter we wtorek rano, czy w czwartek po południu?', 'Poproś o drugą opinię w sprawie tej wyceny, zanim ją wyślę.'],
+    dziala: ['Każdy zainstalowany model odpowiedział na pytanie próbne.', 'Po wpisaniu /druga-opinia dostajesz tabelę porównania.'],
+    klopoty: [
+      ['Nie mam płatnego konta', 'Pomiń ten etap. Powiedz: „Pomijam etap 6”.'],
+      ['Po kilku tygodniach druga opinia przestała działać', 'Wygasło logowanie. Powiedz: „Sprawdź logowanie Codexa i Groka”.']
+    ],
+    cofnij: 'Powiedz Claude: „Wyloguj i odinstaluj Codexa i Groka oraz usuń polecenie druga-opinia”. Claude zrobi to krok po kroku.' },
+
+  { nr: 7, tytul: 'Płynna praca: handoff i nawyki', czas: 'ok. 15 min', dlaKazdego: true,
+    poCo: 'Każda rozmowa z Claude ma ograniczoną długość, a nowa nie pamięta poprzedniej. Polecenie /handoff zapisuje stan pracy do pliku, żeby następna rozmowa zaczęła dokładnie tam, gdzie skończyła poprzednia.',
+    rys: [
+      { plik: 'e7a-sztafeta', alt: 'Sztafeta: robot kończący bieg podaje pałeczkę z rulonu papieru drugiemu, który rusza; osoba kibicuje.', legenda: ['<strong>Rozmowa, która się kończy,</strong> zapisuje stan pracy do pliku <code>STAN.md</code>.', '<strong>Nowa rozmowa</strong> czyta ten plik i biegnie dalej. Ty wklejasz jedno gotowe zdanie.'] },
+      { plik: 'e7b-trzy-miejsca', alt: 'Półka z trzema rzeczami: kartka z portretem osoby, lista kontrolna z zegarem, notes z żarówką; robot wskazuje półkę.', legenda: ['<strong>Kim jestem i jak pracujemy:</strong> plik <code>CLAUDE.md</code>.', '<strong>Co robimy teraz i co dalej:</strong> lista zadań i plik <code>STAN.md</code>.', '<strong>Czego się nauczyliśmy:</strong> dziennik lekcji.'], podpis: 'Wiedza żyje w plikach, nie w pamięci rozmowy.' }
+    ],
+    przygotuj: ['Nic. Ten etap niczego nie instaluje poza jednym poleceniem dla Claude.'],
+    kroki: [
+      ['cl', 'Pyta o zgodę i dodaje polecenie <code>/handoff</code>.'],
+      ['cl', 'Uzupełnia notatkę „Mój zestaw AI”: co masz, jakie skróty, co robić, gdy coś przestanie działać.'],
+      ['cl', 'Przechodzi z Tobą siedem nawyków, każdy z przykładem z Twojej branży.'],
+      ['ty', 'Otwierasz nową rozmowę w folderze pracy, prosisz o streszczenie postępu, a potem wpisujesz <code>/handoff instalacja zestawu</code>.'],
+      ['ty', 'Otwierasz jeszcze jedną rozmowę i wklejasz zdanie startowe, które podał Claude. Sprawdzasz, czy wie, na czym skończyliście.']
+    ],
+    ekran: [
+      ['Blok z tekstem zaczynającym się od „Kontynuujemy projekt…”', 'Gotowe zdanie do wklejenia w następnej rozmowie.', 'Skopiuj je i zachowaj, np. w notatce.']
+    ],
+    powiedz: ['Przeczytaj plik postępu instalacji i powiedz mi w trzech zdaniach, co już mam.', '/handoff instalacja zestawu', 'Kończymy na dziś. Zapisz, gdzie jesteśmy.'],
+    dziala: ['Po /handoff powstał plik ze stanem pracy, bez żadnych haseł.', 'Kolejna rozmowa po wklejeniu zdania startowego poprawnie streszcza, co zrobione.'],
+    klopoty: [
+      ['Polecenie /handoff „nie istnieje”', 'Nowe polecenia pojawiają się dopiero w nowej rozmowie. Otwórz nową.'],
+      ['Claude nic nie wie o projekcie', 'Rozmowa otwarta w innym folderze niż poprzednia.']
+    ],
+    cofnij: 'Powiedz: „Usuń polecenie handoff”. Notatki zostają.' },
+
+  { nr: 8, tytul: 'Odbiór: próba całego zestawu', czas: 'ok. 20 min', dlaKazdego: true,
+    poCo: 'Jedno Twoje prawdziwe zadanie przechodzi przez cały zestaw, od dyktowania do zapisanej notatki. Widzisz, że wszystko działa razem, i wiesz, jak zaczynać każdy kolejny dzień.',
+    rys: [
+      { plik: 'e8-trasa', alt: 'Kręta droga z sześcioma przystankami: mikrofon, lista, tryby, trzy dymki, notes, chmura z kłódką; na końcu flaga. Osoba i robot idą razem.', legenda: ['<strong>Dyktujesz</strong> zadanie w czterech częściach.', '<strong>Claude pisze plan</strong> i czeka na „tak”.', '<strong>Wykonuje</strong> i pokazuje, jak sprawdził.', '<strong>Druga opinia</strong> przy jednej decyzji (jeśli masz etap 6).', '<strong>Notatka</strong> z wynikiem trafia do Twojego folderu.', '<strong>Kopia</strong> projektu próbnego (jeśli masz etap 5).'] }
+    ],
+    przygotuj: ['Jedno prawdziwe zadanie z Twojej pracy.', 'Rozmowa otwarta w Twoim folderze pracy.'],
+    kroki: [
+      ['ty', 'Dyktujesz zadanie przez Handy.'],
+      ['cl', 'Zapisuje plan i czeka na Twoje „tak”.'],
+      ['cl', 'Wykonuje zadanie i pokazuje dowód.'],
+      ['ty', 'Dajesz jedną prawdziwą uwagę do wyniku.'],
+      ['cl', 'Poprawia i zapisuje regułę w dzienniku lekcji.'],
+      ['cl', 'Pokazuje raport końcowy: co działa, co pominięte i jak do tego wrócić.'],
+      ['cl', 'Pyta, czy posprzątać: usunąć pliki instalacyjne z Pobranych i notatki testowe.']
+    ],
+    ekran: [
+      ['Tabela „Element / Stan”', 'Raport końcowy z instalacji.', 'Przeczytaj. Etapy pominięte możesz zrobić kiedykolwiek.']
+    ],
+    powiedz: ['Zróbmy próbę całego zestawu na prawdziwym zadaniu.', 'Pokaż mi raport: co działa, co pominęliśmy.', 'Posprzątaj po instalacji.'],
+    dziala: ['Notatka z wynikiem zadania jest widoczna w Obsidianie.', 'W dzienniku lekcji jest pierwszy wpis.', 'Masz raport końcowy.'],
+    klopoty: [
+      ['Któryś krok próby nie działa', 'Claude wróci do odpowiedniego etapu. Nic nie trzeba zaczynać od zera.']
+    ],
+    cofnij: 'Ten etap niczego nie instaluje. Notatkę z próby możesz zostawić albo usunąć.' }
+  ];
+
+  var RATUNEK = [KROK, 'Wyjaśnij prościej, jak osobie nietechnicznej.', 'Zatrzymaj się. Powiedz, co dokładnie zaraz zrobisz i co to zmieni na moim komputerze.', 'Nie rozumiem tego okna. Opiszę, co widzę, a Ty powiedz, co kliknąć.', 'Pomijam ten etap. Zapisz to i przejdź dalej.', 'Sprawdź, czy wszystko, co do tej pory zainstalowaliśmy, działa.', 'Jak cofnąć to, co zrobiliśmy w tym etapie?'];
+
+  var SLOWNIK = [
+    ['Claude Code', 'Część Claude, która potrafi działać na Twoim komputerze: tworzyć pliki, uruchamiać programy. W aplikacji Claude to zakładka „Code”.'],
+    ['Folder pracy (vault)', 'Twój folder z notatkami i zasadami. W nim otwierasz Claude do codziennej pracy.'],
+    ['CLAUDE.md', 'Plik z opisem, kim jesteś i jak Claude ma z Tobą pracować. Claude czyta go na początku każdej rozmowy.'],
+    ['Rozmowa (sesja)', 'Jedno okno czatu z Claude. Nowa rozmowa nie pamięta poprzedniej, dlatego ważne rzeczy są w plikach.'],
+    ['Polecenie z ukośnikiem', 'Krótka komenda zaczynająca się od znaku /, np. /handoff. Zamiast niej zawsze możesz napisać zwykłe zdanie.'],
+    ['Skill', 'Gotowa instrukcja dla Claude, uruchamiana poleceniem z ukośnikiem. Zestaw dodaje trzy: /starter-kit, /handoff, /druga-opinia.'],
+    ['Pobrane', 'Folder na komputerze, do którego trafiają pobierane pliki. Znajdziesz go w Eksploratorze plików po lewej stronie.'],
+    ['Dwuklik', 'Dwa szybkie kliknięcia lewym przyciskiem myszy. Tak uruchamia się plik.'],
+    ['Instalator', 'Mały program, który instaluje inny program. Często pokazuje czarne okno.'],
+    ['Sejf na hasła (menedżer haseł)', 'Program, który pamięta wszystkie Twoje hasła. W zestawie: Bitwarden.'],
+    ['Hasło główne', 'Jedyne hasło, które pamiętasz: do sejfu. Zapisane na kartce w domu.'],
+    ['Logowanie dwuetapowe', 'Drugie zabezpieczenie konta: oprócz hasła podajesz kod z telefonu.'],
+    ['Kod odzyskiwania', 'Zapasowy kod na wypadek utraty telefonu. Trzymaj go razem z hasłem głównym albo w sejfie.'],
+    ['Dysk Google', 'Miejsce w internecie na Twoje pliki. Trzyma kopię folderu pracy.'],
+    ['Obsidian', 'Program do czytania i pisania notatek. Pokazuje ten sam folder, w którym pracuje Claude.'],
+    ['Łącznik', 'Oficjalne połączenie Claude z inną usługą, np. z Gmailem. Włączasz je i wyłączasz sam.'],
+    ['Repozytorium', 'Folder projektu razem z pełną historią zmian.'],
+    ['GitHub', 'Serwis w internecie, który trzyma kopie repozytoriów. Prywatne widzisz tylko Ty.'],
+    ['Druga opinia', 'To samo pytanie zadane innym modelom AI, żeby porównać odpowiedzi.'],
+    ['Handoff i STAN.md', 'Przekazanie pracy między rozmowami. Stan zapisuje się w pliku STAN.md.'],
+    ['Plik postępu', 'Notatka Claude o tym, które etapy instalacji są zrobione. Dzięki niej można przerwać i wrócić.'],
+    ['Limit', 'Ilość pracy, jaką Claude wykona w ramach Twojego planu w ciągu kilku godzin. Gdy się skończy, trzeba poczekać.']
+  ];
+
+  /* ---------- BUDOWANIE WIDOKÓW ---------- */
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  var sayId = 0;
+  function sayList(items) {
+    return '<ul class="say">' + items.map(function (t) { sayId++; return '<li><span id="say' + sayId + '">' + t + '</span><button class="copy" type="button" data-copy="say' + sayId + '">Kopiuj</button></li>'; }).join('') + '</ul>';
+  }
+  function figure(r) {
+    var cap = '';
+    if (r.podpis) cap += '<p>' + r.podpis + '</p>';
+    if (r.legenda) cap += '<ol class="legend">' + r.legenda.map(function (t) { return '<li><span>' + t + '</span></li>'; }).join('') + '</ol>';
+    return '<figure><div class="sheet"><img loading="lazy" src="img/' + r.plik + '.webp" width="1600" height="1062" alt="Rysunek: ' + r.alt + '"></div><figcaption>' + cap + '</figcaption></figure>';
+  }
+  function ekran(r) {
+    var cap = '<span class="real-tag">Prawdziwy ekran</span>';
+    if (r.podpis) cap += '<p>' + r.podpis + '</p>';
+    cap += '<ol class="legend">' + r.legenda.map(function (t) { return '<li><span>' + t + '</span></li>'; }).join('') + '</ol>';
+    cap += '<p>Stan na grudzień 2026. Wygląd programu może się zmienić.</p>';
+    return '<figure class="real"><div class="sheet"><picture><source media="(max-width: 640px)" srcset="img/' + r.plik + '-ekran.webp" width="1200" height="758"><img loading="lazy" src="img/' + r.plik + '.webp" width="1600" height="1062" alt="Zrzut ekranu: ' + r.alt + '"></picture></div><figcaption>' + cap + '</figcaption></figure>';
+  }
+  var stages = document.getElementById('stages');
+  ETAPY.forEach(function (e) {
+    var s = el('section', 'view'); s.id = 'v-etap-' + e.nr; s.setAttribute('data-view', 'etap-' + e.nr); s.hidden = true;
+    var h = '<div class="head"><p class="eyebrow">Etap ' + e.nr + ' z 8</p><h2>' + e.tytul + '</h2>' +
+      '<ul class="meta"><li class="pill">' + e.czas + '</li><li class="pill ' + (e.dlaKazdego ? 'all">dla każdego' : 'opt">możesz pominąć na start') + '</li><li class="pill">po tym etapie możesz przerwać</li></ul>' +
+      '<p class="lead">' + e.poCo + '</p></div>';
+    if (e.ekrany) h += '<div class="block"><h3>Tak to wygląda naprawdę</h3>' + e.ekrany.map(ekran).join('') + '</div><div class="block"><h3>O co w tym chodzi</h3></div>';
+    h += e.rys.map(figure).join('');
+    h += '<div class="note">Jeśli Claude mówi inaczej niż ta strona, słuchaj Claude. On widzi Twój komputer.</div>';
+    if (e.uwaga) h += '<div class="note">' + e.uwaga + '</div>';
+    h += '<div class="block"><h3>Co przygotować</h3><ul>' + e.przygotuj.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>';
+    h += '<div class="block"><h3>Jak to przebiega</h3><ol class="steps">' + e.kroki.map(function (k) { return '<li><span class="who ' + k[0] + '">' + (k[0] === 'ty' ? 'Ty' : 'Claude') + '</span><span>' + k[1] + '</span></li>'; }).join('') + '</ol></div>';
+    if (e.extra) h += e.extra;
+    if (e.stop) h += '<div class="stop"><strong>Uwaga</strong><span>' + e.stop + '</span></div>';
+    h += '<div class="block"><h3>Co zobaczysz na ekranie</h3><div class="tbl"><table><thead><tr><th>Napis albo okno</th><th>Co to znaczy</th><th>Co zrobić</th></tr></thead><tbody>' +
+      e.ekran.map(function (r) { return '<tr><td><strong>' + r[0] + '</strong></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') + '</tbody></table></div><p class="muted">Napisy na ekranie mogą się nieco różnić. Gdy nie masz pewności, zrób zrzut ekranu i pokaż go Claude.</p></div>';
+    h += '<div class="block"><h3>Co powiedzieć Claude</h3>' + sayList(e.powiedz) + '</div>';
+    h += '<div class="block"><h3>Skąd wiem, że działa</h3><ul class="ok-list">' + e.dziala.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>';
+    h += '<div class="block"><h3>Gdy coś pójdzie nie tak</h3><dl class="fix">' + e.klopoty.map(function (k) { return '<div><dt>' + k[0] + '</dt><dd>' + k[1] + '</dd></div>'; }).join('') +
+      '<div><dt>Jak cofnąć ten etap</dt><dd>' + e.cofnij + '</dd></div></dl><p><a href="#pomoc">Utknąłeś? Otwórz koło ratunkowe.</a></p></div>';
+    s.innerHTML = h;
+    stages.appendChild(s);
+  });
+  document.getElementById('rescue').innerHTML = sayList(RATUNEK).replace('<ul class="say">', '').replace('</ul>', '');
+  document.getElementById('glossary').innerHTML = SLOWNIK.map(function (w) { return '<div><dt>' + w[0] + '</dt><dd>' + w[1] + '</dd></div>'; }).join('');
+
+  /* ---------- NAWIGACJA ---------- */
+  var ORDER = [['start', 'Start'], ['zanim', 'Zanim zaczniesz']].concat(ETAPY.map(function (e) { return ['etap-' + e.nr, e.nr + '. ' + e.tytul.split(':')[0].split(',')[0]]; })).concat([['po', 'Po instalacji'], ['pomoc', 'Pomoc'], ['slownik', 'Słowniczek']]);
+  var chips = document.getElementById('chips');
+  chips.innerHTML = ORDER.map(function (o) { return '<li><a href="#' + o[0] + '" data-go="' + o[0] + '">' + o[1] + '</a></li>'; }).join('');
+  var views = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
+  views.forEach(function (v) {
+    var id = v.getAttribute('data-view'), i = ORDER.findIndex(function (o) { return o[0] === id; });
+    var p = el('nav', 'pager'); p.setAttribute('aria-label', 'Poprzedni i następny widok');
+    var h = '';
+    if (i > 0) h += '<a href="#' + ORDER[i - 1][0] + '">← ' + ORDER[i - 1][1] + '</a>';
+    if (i < ORDER.length - 1) h += '<a class="next" href="#' + ORDER[i + 1][0] + '">' + ORDER[i + 1][1] + ' →</a>';
+    p.innerHTML = h; v.appendChild(p);
+  });
+  function show(first) {
+    var id = (location.hash || '#start').slice(1);
+    if (!ORDER.some(function (o) { return o[0] === id; })) id = 'start';
+    views.forEach(function (v) { v.hidden = v.getAttribute('data-view') !== id; });
+    chips.querySelectorAll('a').forEach(function (a) {
+      var on = a.getAttribute('data-go') === id;
+      a.setAttribute('aria-current', on ? 'true' : 'false');
+      if (on && a.scrollIntoView) a.scrollIntoView({ block: 'nearest', inline: 'center' });
+    });
+    if (!first) window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', function () { show(false); });
+
+  /* ---------- POSTĘP (tylko w tej przeglądarce) ---------- */
+  var KEY = 'ask-instrukcja-postep', done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (err) { done = {}; }
+  var items = [['zanim', 'Przygotowanie', 'ok. 20 min']].concat(ETAPY.map(function (e) { return ['etap-' + e.nr, 'Etap ' + e.nr + ': ' + e.tytul, e.czas]; }));
+  var prog = document.getElementById('progress');
+  prog.innerHTML = items.map(function (it) { return '<li><label><input type="checkbox" id="p-' + it[0] + '" data-p="' + it[0] + '"' + (done[it[0]] ? ' checked' : '') + '><span><a href="#' + it[0] + '">' + it[1] + '</a></span><small>' + it[2] + '</small></label></li>'; }).join('');
+  function paint() { chips.querySelectorAll('a').forEach(function (a) { a.classList.toggle('done', !!done[a.getAttribute('data-go')]); }); }
+  prog.addEventListener('change', function (ev) {
+    var k = ev.target.getAttribute('data-p'); if (!k) return;
+    done[k] = ev.target.checked;
+    try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (err) { /* brak pamięci przeglądarki: lista działa do zamknięcia strony */ }
+    paint();
+  });
+  paint();
+
+  /* ---------- KOPIOWANIE ---------- */
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('[data-copy]') : null; if (!b) return;
+    var src = document.getElementById(b.getAttribute('data-copy')); if (!src) return;
+    var txt = src.textContent;
+    function sel() { var r = document.createRange(); r.selectNodeContents(src); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Zaznaczone: Ctrl+C'; }
+    function ok() { b.textContent = 'Skopiowano'; setTimeout(function () { b.textContent = 'Kopiuj'; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(ok, sel); } else { sel(); }
+  });
+
+  show(true);
+})();
+</script>
+</body>
+</html>

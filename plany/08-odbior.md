@@ -49,7 +49,7 @@ Pod tabelą:
 
 - Usuń pliki `Zainstaluj-*.cmd` z folderu Pobrane.
 - Usuń notatki testowe z `00 Inbox`.
-- Folder zestawu (`~/.claude/skills/starter-kit/`) może zostać: pozwala wrócić do pominiętych etapów. Zajmuje mniej niż 1 MB.
+- Folder zestawu (`~/.claude/skills/starter-kit/`) może zostać: pozwala wrócić do pominiętych etapów. Zajmuje ok. 2 MB.
 
 ## Sprawdzenie
 

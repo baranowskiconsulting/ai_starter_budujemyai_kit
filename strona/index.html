@@ -81,6 +81,12 @@ section { display: grid; gap: 28px; }
 .sec-head { display: grid; gap: 10px; max-width: 68ch; }
 .sec-head p { color: var(--muted); }
 
+/* PASEK NA GÓRZE */
+.top { max-width: 1080px; margin: 0 auto; padding-top: 20px; display: flex; justify-content: flex-end; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px; border-radius: 10px; background: var(--steel); color: var(--bg); font: 600 0.98rem var(--font-body); text-decoration: none; }
+.btn:hover { filter: brightness(1.08); }
+.top + .wrap .hero { padding-top: 28px; }
+
 /* HERO */
 .hero { padding-top: 56px; display: grid; gap: 40px; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; }
 .hero-text { display: grid; gap: 20px; min-width: 0; }
@@ -170,6 +176,7 @@ footer strong { color: var(--fg); font-family: var(--font-display); font-size: 1
 @media (max-width: 860px) {
   .wrap { gap: 56px; }
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: 36px; gap: 28px; }
+  .top .btn { width: 100%; }
   .start, .know, .traps, .next { grid-template-columns: minmax(0, 1fr); }
   .stage { grid-template-columns: minmax(0, 1fr); }
   .map { padding: 14px; }
@@ -182,6 +189,7 @@ footer strong { color: var(--fg); font-family: var(--font-display); font-size: 1
 </head>
 <body>
 <!--BODY-START-->
+<nav class="top" aria-label="Skróty"><a class="btn" href="instrukcja">Instrukcja wizualna</a></nav>
 <div class="wrap">
 
 <header class="hero">
@@ -235,6 +243,7 @@ footer strong { color: var(--fg); font-family: var(--font-display); font-size: 1
     <p class="eyebrow">Etapy po kolei</p>
     <h2 id="h-etapy">Co robi Claude, a co robisz Ty</h2>
     <p>Kolejność ma sens: najpierw zasady, potem sejf na hasła, dopiero później konta i programy. Po każdym etapie możesz przerwać.</p>
+    <p>Każdy etap krok po kroku, z rysunkami i prawdziwymi ekranami, pokazuje <a href="instrukcja">instrukcja wizualna</a>.</p>
   </div>
   <ol class="stages">
     <li class="stage">
