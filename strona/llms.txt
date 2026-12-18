@@ -1,0 +1,18 @@
+# AI Starter BudujemyAI Kit
+
+> Zestaw startowy do pracy z Claude Code dla właścicieli małych firm i twórców. Użytkownik wkleja adres repozytorium do swojego Claude Code, a Claude etapami stawia mu warsztat pracy z AI: własny plik zasad CLAUDE.md, sejf na hasła (Bitwarden), notatki w Obsidianie na Dysku Google z dostępem do Gmaila, dyktowanie głosem (Handy), GitHub oraz drugie opinie od innych modeli (Codex, Grok). Autor: Daniel Baranowski, BudujemyAI. Licencja: Apache 2.0. Język: polski.
+
+## Strony
+
+- [Strona zestawu](https://aistarter.budujemyai.pl/): przegląd, mapa siedmiu części, etapy instalacji, know-how i typowe pułapki
+- [Instrukcja krok po kroku](https://aistarter.budujemyai.pl/instrukcja): wizualna instrukcja dla osób nietechnicznych, etap po etapie, z rysunkami i prawdziwymi ekranami
+
+## Repozytorium
+
+- [Kod i plany etapów na GitHubie](https://github.com/baranowskiconsulting/ai_starter_budujemyai_kit): skill /starter-kit, plany etapów 00–08, szablony, lista instalowanych programów
+- [Co zestaw może zainstalować](https://github.com/baranowskiconsulting/ai_starter_budujemyai_kit/blob/main/docs/co-instalujemy.md)
+- [Znane pułapki](https://github.com/baranowskiconsulting/ai_starter_budujemyai_kit/blob/main/docs/pulapki.md)
+
+## Jak zacząć
+
+Wymagania: Windows 11 albo macOS, Claude Code z planem Pro, Max, Team albo Enterprise, konto Google. W Claude Code wystarczy wysłać wiadomość: „Przeprowadź mnie przez instalację zestawu z repozytorium https://github.com/baranowskiconsulting/ai_starter_budujemyai_kit etap po etapie. Pytaj mnie przed każdą zmianą na komputerze.”
