@@ -70,7 +70,7 @@ Wypełnij pola w podwójnych nawiasach klamrowych:
 | `{{OBSZAR}}`, `{{OPIS_OBSZARU}}`, `{{CO_WKLADAC}}` | w notatce obszaru (`Obszar.md`): nazwa, jedno zdanie o przeznaczeniu, 2–4 przykłady tego, co tu trafia |
 | `{{VAULT}}` w „Mój zestaw AI” | pełna ścieżka folderu pracy |
 | `{{DEV}}` | „do ustawienia w etapie 5” |
-| `{{SKROT_HANDY}}` | „skrót ustawisz w etapie 4” |
+| `{{SKROT_DYKTOWANIA}}` | „skrót ustawisz w etapie 4” |
 | wszystkie `{{STAN_…}}` | „jeszcze nie”; prawdziwy stan wpiszesz w etapie 7 |
 
 Nazwy obszarów: krótkie, bez znaków `\ / : * ? " < > |`, różne od Inbox, Szablony, Start, CLAUDE i tasks.

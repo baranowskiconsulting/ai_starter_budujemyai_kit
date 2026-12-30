@@ -29,9 +29,11 @@ while ($p -and $n -lt 10) { if ($p.ExecutablePath -like '*\WindowsApps\Claude_*'
 "Claude w aplikacji: $wAplikacji"
 # co już jest (pierwsza linia odświeża listę ścieżek tylko w tym oknie poleceń, niczego nie zapisuje)
 $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
-foreach ($t in 'winget','git','gh','node','codex','grok','rclone') { $c = Get-Command $t -ErrorAction SilentlyContinue; if ($c) { "$t => $($c.Source)" } else { "$t => brak" } }
+foreach ($t in 'winget','git','gh','node','uv','codex','grok','rclone') { $c = Get-Command $t -ErrorAction SilentlyContinue; if ($c) { "$t => $($c.Source)" } else { "$t => brak" } }
 # programy okienkowe
 foreach ($id in 'Obsidian.Obsidian','Google.GoogleDrive','cjpais.Handy','Bitwarden.Bitwarden') { $o = winget list --id $id -e 2>$null | Select-String $id; "$id => " + $(if ($o) { 'jest' } else { 'brak' }) }; $global:LASTEXITCODE = 0
+# LocalVoice BudujemyAI (dyktowanie, etap 4) nie ma pakietu winget: sprawdzamy jego folder
+"LocalVoice => " + $(if (Test-Path -LiteralPath (Join-Path $env:USERPROFILE 'LocalVoice\LocalVoice.cmd')) { 'jest' } else { 'brak' })
 # Dysk Google na komputerze (litera i nazwa folderu bywają różne)
 Get-CimInstance Win32_LogicalDisk | Where-Object { $_.VolumeName -like '*Google*' } | ForEach-Object { "Dysk Google: $($_.DeviceID)\ => " + ((Get-ChildItem -LiteralPath "$($_.DeviceID)\" -Directory -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Name) -join ', ') }
 ```

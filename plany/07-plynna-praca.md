@@ -31,7 +31,7 @@ Claude ma też własną pamięć między rozmowami (zapisuje w niej trwałe usta
 Uzupełnij `Mój zestaw AI.md` w folderze pracy prawdziwymi danymi z pliku postępu:
 
 - ścieżki: folder pracy, folder projektów;
-- skrót Handy;
+- skrót dyktowania (LocalVoice albo Handy);
 - stan każdego narzędzia: „działa od RRRR-MM-DD” albo „pominięte”;
 - wiersze narzędzi pominiętych usuń albo zostaw z dopiskiem „do zrobienia: `/starter-kit N`”.
 

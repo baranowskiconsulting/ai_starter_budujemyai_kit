@@ -11,7 +11,7 @@ Wersja: patrz plik `WERSJA`. Strona z mindmapą i instrukcją: **https://aistart
 | 1 | **CLAUDE.md i folder pracy** | Claude wie, kim jesteś i co tworzysz. Planuje przed działaniem, sprawdza przed „gotowe”, uczy się na Twoich poprawkach. |
 | 2 | **Bitwarden** | Wszystkie hasła w jednym sejfie. Żadnych haseł w notatkach i w rozmowach z AI. |
 | 3 | **Obsidian + Dysk Google + Gmail** | Notatki w wygodnym programie, z kopią w chmurze. Claude czyta pocztę, kalendarz i pliki. |
-| 4 | **Handy** | Dyktujesz polecenia zamiast pisać. Rozpoznawanie mowy działa na Twoim komputerze. |
+| 4 | **LocalVoice BudujemyAI** | Dyktujesz polecenia zamiast pisać. Rozpoznawanie mowy działa na Twoim komputerze. Na Macu: Handy. |
 | 5 | **GitHub** | Każdy projekt ma historię zmian i prywatną kopię. |
 | 6 | **Codex i Grok** | Przy ważnej decyzji pytasz trzy modele, nie jeden. |
 | 7 | **Handoff i nawyki** | Praca nie urywa się między rozmowami. |

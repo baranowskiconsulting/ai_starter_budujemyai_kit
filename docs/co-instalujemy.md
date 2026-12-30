@@ -7,7 +7,7 @@ Pełna lista. Nic z niej nie instaluje się samo: przed każdą pozycją Claude 
 - **społeczność** — pakiet w winget albo Homebrew przygotowany przez ochotników na podstawie oficjalnego instalatora;
 - **wtyczka społeczności** — dodatek napisany przez osobę trzecią.
 
-Kolumna „Od kogo program” mówi, kto jest twórcą programu. Pakiety winget i Homebrew wskazują na instalator twórcy, ale samych wpisów w tych katalogach nie sprawdzaliśmy pod kątem tego, kto je zgłosił; wyjątkiem jest Handy, gdzie wiemy, że pakiety prowadzi społeczność. Kto chce mieć pewność, pobiera program ze strony twórcy (`docs/zrodla.md`).
+Kolumna „Od kogo program” mówi, kto jest twórcą programu. Pakiety winget i Homebrew wskazują na instalator twórcy, ale samych wpisów w tych katalogach nie sprawdzaliśmy pod kątem tego, kto je zgłosił; wyjątkiem jest Handy (macOS), gdzie wiemy, że pakiet prowadzi społeczność. LocalVoice BudujemyAI nie ma pakietu: pobiera się go prosto z repozytorium autora. Kto chce mieć pewność, pobiera program ze strony twórcy (`docs/zrodla.md`).
 
 ## Programy
 
@@ -17,11 +17,13 @@ Kolumna „Od kogo program” mówi, kto jest twórcą programu. Pakiety winget 
 | 3 | Google Drive na komputer | folder pracy w chmurze | nie (w ramach konta Google) | `Google.GoogleDrive` / `google-drive` | producent |
 | 3 | Obsidian | przeglądanie i pisanie notatek | nie (do użytku osobistego i firmowego) | `Obsidian.Obsidian` / `obsidian` | producent |
 | 3b | rclone | odczyt Dokumentów i Arkuszy Google | nie | `Rclone.Rclone` / `rclone` | projekt rclone |
-| 4 | Handy | dyktowanie, rozpoznawanie mowy na komputerze | nie | `cjpais.Handy` / `handy` | społeczność (instalator od autora: handy.computer) |
-| 5 | Git | historia zmian w projektach | nie | `Git.Git` / `git` | projekt Git |
+| 4 | LocalVoice BudujemyAI (tylko Windows) | dyktowanie, rozpoznawanie mowy na komputerze | nie | bez pakietu: `git clone` z github.com/baranowskiconsulting/localvoice_budujemyai i skrypt `narzedzia\instaluj.ps1` / — | producent (BudujemyAI) |
+| 4 | uv (Windows, dla LocalVoice) | pobiera Pythona 3.13 i części LocalVoice | nie | `astral-sh.uv` / — | producent (Astral) |
+| 4 | Handy (tylko macOS) | dyktowanie, rozpoznawanie mowy na komputerze | nie | — / `handy` | społeczność (instalator od autora: handy.computer) |
+| 4 (Windows), 5 | Git | pobranie LocalVoice, historia zmian w projektach | nie | `Git.Git` / `git` | projekt Git |
 | 5 | GitHub CLI | połączenie z GitHubem | nie | `GitHub.cli` / `gh` | producent |
 | 6 | Codex CLI | druga opinia od modelu OpenAI | wymaga konta ChatGPT (sprawdź plan) | `OpenAI.Codex` / `codex` | producent |
-| 6 | Node.js LTS (tylko dla wtyczki Codex) | środowisko uruchomieniowe | nie | `OpenJS.NodeJS.LTS` / `node` | projekt Node.js |
+| 4 (Windows), 6 | Node.js LTS (okno LocalVoice i wtyczka Codex) | środowisko uruchomieniowe | nie | `OpenJS.NodeJS.LTS` / `node` | projekt Node.js |
 | 6 | Grok CLI | druga opinia od modelu xAI | wymaga abonamentu (sprawdź na docs.grok.com) | skrypt z x.ai, uruchamia osoba | producent |
 
 ## Dodatki do Claude

@@ -14,7 +14,7 @@ Przeczytaj plik postępu. Próbę dopasuj do tego, co osoba ma. Kroki dla pomini
 
 Rozmowa otwarta **w folderze pracy** osoby.
 
-1. **Dyktowanie.** Osoba dyktuje przez Handy prawdziwe zadanie ze swojej listy, w czterech częściach (kontekst, zadanie, format, po czym poznam, że dobre).
+1. **Dyktowanie.** Osoba dyktuje przez LocalVoice (na Macu przez Handy) prawdziwe zadanie ze swojej listy, w czterech częściach (kontekst, zadanie, format, po czym poznam, że dobre).
 2. **Plan.** Claude zapisuje plan w `tasks/todo.md` i czeka na „tak”.
 3. **Wykonanie i sprawdzenie.** Claude wykonuje zadanie i pokazuje, jak sprawdził wynik.
 4. **Poczta albo kalendarz** (jeśli są łączniki). Jedno pytanie na danych osoby, np. „Czy w tym tygodniu mam spotkanie związane z tym zadaniem?”. Bez wysyłania czegokolwiek.
@@ -35,7 +35,7 @@ Pokaż osobie krótkie podsumowanie:
 | Obsidian + Dysk Google | działa / pominięte |
 | Gmail, Kalendarz, Dysk w Claude | działa / pominięte |
 | rclone | zakres / pominięte |
-| Handy | skrót |
+| Dyktowanie (LocalVoice albo Handy) | skrót |
 | GitHub | nazwa użytkownika, folder projektów |
 | Codex / Grok | działa / pominięte |
 | `/handoff`, `/druga-opinia` | działa |

@@ -290,7 +290,7 @@ footer strong { color: var(--fg); font-family: var(--font-display); }
       <thead><tr><th>Co</th><th>Koszt</th><th>Kiedy</th></tr></thead>
       <tbody>
         <tr><td>Plan Claude (Pro, Max albo Team)</td><td><strong>płatny, obowiązkowy</strong></td><td>przed startem</td></tr>
-        <tr><td>Konto Google, Bitwarden, Obsidian, Handy, GitHub</td><td>bezpłatne</td><td>etapy 2–5</td></tr>
+        <tr><td>Konto Google, Bitwarden, Obsidian, LocalVoice BudujemyAI, GitHub</td><td>bezpłatne</td><td>etapy 2–5</td></tr>
         <tr><td>ChatGPT i abonament xAI / X</td><td>płatne, <strong>dodatkowe</strong></td><td>tylko etap 6; możesz go pominąć</td></tr>
       </tbody>
     </table></div>
@@ -406,7 +406,7 @@ footer strong { color: var(--fg); font-family: var(--font-display); }
         <tr><td>Claude nie widzi poczty albo kalendarza</td><td>W Claude: „+” → Łączniki → połącz ponownie.</td></tr>
         <tr><td>Nie wysyła na GitHub</td><td>Powiedz: „Sprawdź logowanie do GitHuba i przeprowadź mnie przez ponowne logowanie”.</td></tr>
         <tr><td>Druga opinia nie odpowiada</td><td>Powiedz: „Sprawdź logowanie Codexa i Groka”.</td></tr>
-        <tr><td>Handy nie wkleja tekstu</td><td>Sprawdź, czy ikona Handy jest przy zegarze. Jeśli nie, uruchom Handy z menu Start.</td></tr>
+        <tr><td>LocalVoice nie wkleja tekstu</td><td>Sprawdź, czy ikona LocalVoice jest przy zegarze. Jeśli nie, otwórz skrót LocalVoice z pulpitu.</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -456,7 +456,7 @@ footer strong { color: var(--fg); font-family: var(--font-display); }
 <footer>
   <span><a href="./">← Strona zestawu</a></span>
   <strong>BudujemyAI · Daniel Baranowski</strong>
-  <span>Wdrażanie AI w małych i średnich firmach. Instrukcja do zestawu AI Starter BudujemyAI Kit w wersji 0.1.1.</span>
+  <span>Wdrażanie AI w małych i średnich firmach. Instrukcja do zestawu AI Starter BudujemyAI Kit w wersji 0.2.0.</span>
   <span>Rysunki są poglądowe. Opis dotyczy Windows 11 z aplikacją Claude; stan na grudzień 2026 r. Pytania: budujemyai.pl</span>
 </footer>
 
@@ -593,36 +593,37 @@ footer strong { color: var(--fg); font-family: var(--font-display); }
     ],
     cofnij: 'Łączniki: „+” → Łączniki → rozłącz. Programy odinstalujesz w ustawieniach Windows. Folder pracy możesz przenieść z powrotem poza Dysk.' },
 
-  { nr: 4, tytul: 'Dyktowanie głosem', czas: 'ok. 15 min', dlaKazdego: true,
-    poCo: 'Zamiast pisać, mówisz. Mówimy trzy do czterech razy szybciej, niż piszemy, a dłuższe polecenie daje lepszy wynik. Program nazywa się Handy, jest bezpłatny i rozpoznaje mowę na Twoim komputerze, bez wysyłania nagrań do internetu.',
+  { nr: 4, tytul: 'Dyktowanie głosem', czas: 'ok. 25 min', dlaKazdego: true,
+    poCo: 'Zamiast pisać, mówisz. Mówimy trzy do czterech razy szybciej, niż piszemy, a dłuższe polecenie daje lepszy wynik. Program nazywa się LocalVoice BudujemyAI. Jest bezpłatny, ma otwarty kod i rozpoznaje mowę na Twoim komputerze, bez wysyłania nagrań do internetu.',
     rys: [
-      { plik: 'e4a-przytrzymaj', alt: 'Trzy kadry: ręka naciska dwa klawisze, osoba mówi do mikrofonu, ręka uniesiona nad klawiaturą i tekst pojawia się w polu.', legenda: ['<strong>Przytrzymaj</strong> skrót, zwykle Ctrl i Spację.', '<strong>Mów</strong> normalnie, pełnymi zdaniami.', '<strong>Puść.</strong> Tekst pojawia się tam, gdzie stoi kursor.'] },
+      { plik: 'e4a-przytrzymaj', alt: 'Trzy kadry: ręka naciska dwa klawisze, osoba mówi do mikrofonu, ręka uniesiona nad klawiaturą i tekst pojawia się w polu.', legenda: ['<strong>Przytrzymaj</strong> skrót, domyślnie Prawy Ctrl.', '<strong>Mów</strong> normalnie, pełnymi zdaniami.', '<strong>Puść.</strong> Tekst pojawia się tam, gdzie stoi kursor.'] },
       { plik: 'e4b-cztery-czesci', alt: 'Osoba mówi; z ust wychodzi dymek z czterech puzzli: pinezka, tarcza, ramka z linijką, flaga ze znakiem zatwierdzenia. Robot słucha.', legenda: ['<strong>Kontekst:</strong> „Piszę do klientki, która od miesiąca nie odpowiada na ofertę”.', '<strong>Zadanie:</strong> „Napisz krótkiego maila z przypomnieniem”.', '<strong>Format:</strong> „Najwyżej pięć zdań, na ty, bez nacisku”.', '<strong>Miara:</strong> „Ma kończyć się jednym konkretnym pytaniem”.'], podpis: 'Dobre polecenie ma cztery części.' }
     ],
     ekrany: [
-      { plik: 's-handy', alt: 'okno ustawień Handy, zakładka Ogólne: skrót transkrypcji Left Ctrl + Space, zachowanie skrótu Przytrzymaj, preferowane języki, mikrofon; po lewej menu z pozycją Modele.', podpis: 'Okno ustawień Handy, zakładka „Ogólne”.', legenda: ['<strong>Skrót transkrypcji:</strong> klawisze, które przytrzymujesz, żeby dyktować.', '<strong>Zachowanie skrótu:</strong> ma być <strong>Przytrzymaj</strong>.', '<strong>Preferowane języki:</strong> dodaj polski.', '<strong>Mikrofon:</strong> ten, do którego naprawdę mówisz.', 'Zakładka <strong>Modele</strong>: tam wybierasz Parakeet V3 albo Whisper.'] }
+      { plik: 's-localvoice', alt: 'panel LocalVoice w dwóch częściach: po lewej stan Brak modelu i lista modeli large-v3, large-v3-turbo i small z przyciskami Pobierz; po prawej skrót klawiszowy Prawy Ctrl, mikrofon, język Polski, zapis transkrypcji i przełącznik Uruchamiaj z Windowsem.', podpis: 'Panel LocalVoice zaraz po instalacji. Po lewej jego górna część, po prawej dolna, którą widać po przewinięciu.', legenda: ['<strong>Pobierz</strong> przy large-v3-turbo: to model mowy, 1,6 GB. Na słabszym laptopie bez karty NVIDIA wybierz <strong>small</strong>.', '<strong>Skrót klawiszowy:</strong> domyślnie Prawy Ctrl. Trzymasz, mówisz, puszczasz.', '<strong>Mikrofon:</strong> ten, do którego naprawdę mówisz. „Domyślny mikrofon Windows” też działa.', '<strong>Język:</strong> Polski.', '<strong>Uruchamiaj z Windowsem:</strong> włącz. Program czeka w tle przy zegarze.'] }
     ],
-    przygotuj: ['Mikrofon. Wbudowany w laptopa wystarczy.', 'Ciche miejsce na pierwszą próbę.'],
+    przygotuj: ['Mikrofon. Wbudowany w laptopa wystarczy.', 'Ok. 3,5 GB wolnego miejsca na dysku.', 'Ciche miejsce na pierwszą próbę.'],
     kroki: [
-      ['cl', 'Mówi, skąd weźmie Handy, i daje wybór: strona autora albo wbudowany instalator Windows.'],
-      ['ty', 'Klikasz dwa razy plik w Pobranych. Jeśli Windows zapyta o dostęp do mikrofonu, zgadzasz się.'],
-      ['ty', 'W oknie Handy wybierasz model do polskiego: <strong>Parakeet V3</strong> albo <strong>Whisper</strong>. Claude mówi, gdzie kliknąć.'],
-      ['ty', 'Wybierasz mikrofon i skrót. Włączasz uruchamianie razem z komputerem.'],
-      ['ty', 'Klikasz w pole wiadomości Claude, przytrzymujesz skrót, mówisz jedno zdanie, puszczasz.']
+      ['cl', 'Pokazuje plik instalacyjny i mówi, co zrobi: pobierze LocalVoice z GitHuba i doinstaluje tylko brakujące narzędzia (Git, uv, Node.js).'],
+      ['ty', 'Klikasz dwa razy plik w Pobranych i czekasz, aż czarne okno napisze „Koniec”. Pobieranie trwa kilka minut.'],
+      ['ty', 'Otwierasz skrót <strong>LocalVoice</strong> z pulpitu. Przy <strong>large-v3-turbo</strong> klikasz <strong>Pobierz</strong>.'],
+      ['ty', 'Sprawdzasz mikrofon i język Polski. Włączasz <strong>Uruchamiaj z Windowsem</strong>.'],
+      ['ty', 'Klikasz w pole wiadomości Claude, przytrzymujesz Prawy Ctrl, mówisz jedno zdanie, puszczasz.']
     ],
     ekran: [
-      ['Model z literami „EN” w nazwie', 'Rozumie tylko angielski.', 'Nie wybieraj. Po polsku wyjdą bzdury.'],
-      ['Mała ikona Handy przy zegarze', 'Program działa w tle i czeka na skrót.', 'Nic nie rób. Tak ma być.']
+      ['Plakietka „Słucham” na dole ekranu', 'LocalVoice nagrywa, dopóki trzymasz klawisz.', 'Mów. Puść, gdy skończysz.'],
+      ['Mała ikona LocalVoice przy zegarze', 'Program działa w tle i czeka na skrót.', 'Nic nie rób. Tak ma być.']
     ],
     powiedz: ['Piszę do klientki, która od miesiąca nie odpowiada na ofertę. Napisz krótkiego maila z przypomnieniem. Najwyżej pięć zdań, na ty, bez nacisku. Ma kończyć się jednym konkretnym pytaniem.'],
-    dziala: ['Podyktowane zdanie pojawiło się w polu wiadomości Claude.', 'Po ponownym uruchomieniu komputera ikona Handy jest przy zegarze.'],
+    dziala: ['Podyktowane zdanie pojawiło się w polu wiadomości Claude.', 'Po ponownym uruchomieniu komputera ikona LocalVoice jest przy zegarze.'],
     klopoty: [
-      ['Nic się nie wkleja', 'Handy nie wkleja do programów uruchomionych „jako administrator”. Spróbuj w zwykłym oknie Claude.'],
-      ['Wkleja się angielski bełkot', 'Wybrany jest model tylko do angielskiego. Zmień na Parakeet V3 albo Whisper.'],
-      ['Skrót robi coś innego, np. zmienia język klawiatury', 'Wybierz w Handy inny skrót.'],
-      ['Nagrywa ciszę', 'W Handy wybrany jest zły mikrofon.']
+      ['Czarne okno instalacji kończy się błędem', 'Zaznacz tekst w oknie, skopiuj go i wklej Claude.'],
+      ['Nic się nie wkleja', 'LocalVoice nie wkleja do programów uruchomionych „jako administrator”. Spróbuj w zwykłym oknie Claude.'],
+      ['Tekst pojawia się po kilku sekundach', 'Komputer nie ma karty NVIDIA i model pracuje wolniej. Pobierz w panelu <strong>small</strong>.'],
+      ['Skrót robi coś innego, np. zmienia język klawiatury', 'W panelu kliknij „Zmień” przy skrócie i naciśnij inny klawisz.'],
+      ['Nagrywa ciszę', 'W panelu wybierz właściwy mikrofon. Sprawdź też w ustawieniach Windows: Prywatność i zabezpieczenia → Mikrofon.']
     ],
-    cofnij: 'Odinstaluj Handy w ustawieniach Windows.' },
+    cofnij: 'W panelu wyłącz „Uruchamiaj z Windowsem”, potem zakończ program ikoną przy zegarze („Zakończ”). Claude powie, który folder i skrót usunąć.' },
 
   { nr: 5, tytul: 'GitHub: historia i kopia projektów', czas: 'ok. 20 min', dlaKazdego: false,
     poCo: 'Ten etap jest dla osób, które będą z Claude budować strony, automatyzacje albo inne projekty. Każdy projekt dostaje historię zmian i prywatną kopię w internecie. Jeśli na razie chcesz tylko pisać i planować z Claude, pomiń go i wróć później.',
@@ -712,7 +713,7 @@ footer strong { color: var(--fg); font-family: var(--font-display); }
     ],
     przygotuj: ['Jedno prawdziwe zadanie z Twojej pracy.', 'Rozmowa otwarta w Twoim folderze pracy.'],
     kroki: [
-      ['ty', 'Dyktujesz zadanie przez Handy.'],
+      ['ty', 'Dyktujesz zadanie przez LocalVoice.'],
       ['cl', 'Zapisuje plan i czeka na Twoje „tak”.'],
       ['cl', 'Wykonuje zadanie i pokazuje dowód.'],
       ['ty', 'Dajesz jedną prawdziwą uwagę do wyniku.'],

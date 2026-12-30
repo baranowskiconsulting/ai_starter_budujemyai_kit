@@ -9,7 +9,7 @@ $bledy = 0
 
 $pakiety = @(
   'Anthropic.Claude', 'Anthropic.ClaudeCode', 'Bitwarden.Bitwarden', 'Google.GoogleDrive',
-  'Obsidian.Obsidian', 'Rclone.Rclone', 'cjpais.Handy', 'Git.Git', 'GitHub.cli',
+  'Obsidian.Obsidian', 'Rclone.Rclone', 'astral-sh.uv', 'Git.Git', 'GitHub.cli',
   'OpenAI.Codex', 'OpenJS.NodeJS.LTS'
 )
 
@@ -19,6 +19,9 @@ $adresy = @(
   'https://vault.bitwarden.eu',
   'https://obsidian.md',
   'https://rclone.org/drive/',
+  'https://localvoice.budujemyai.pl',
+  'https://github.com/baranowskiconsulting/localvoice_budujemyai',
+  'https://docs.astral.sh/uv/',
   'https://handy.computer',
   'https://github.com/cjpais/Handy',
   'https://git-scm.com',

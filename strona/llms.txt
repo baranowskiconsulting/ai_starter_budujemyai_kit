@@ -1,6 +1,6 @@
 # AI Starter BudujemyAI Kit
 
-> Zestaw startowy do pracy z Claude Code dla właścicieli małych firm i twórców. Użytkownik wkleja adres repozytorium do swojego Claude Code, a Claude etapami stawia mu warsztat pracy z AI: własny plik zasad CLAUDE.md, sejf na hasła (Bitwarden), notatki w Obsidianie na Dysku Google z dostępem do Gmaila, dyktowanie głosem (Handy), GitHub oraz drugie opinie od innych modeli (Codex, Grok). Autor: Daniel Baranowski, BudujemyAI. Licencja: Apache 2.0. Język: polski.
+> Zestaw startowy do pracy z Claude Code dla właścicieli małych firm i twórców. Użytkownik wkleja adres repozytorium do swojego Claude Code, a Claude etapami stawia mu warsztat pracy z AI: własny plik zasad CLAUDE.md, sejf na hasła (Bitwarden), notatki w Obsidianie na Dysku Google z dostępem do Gmaila, dyktowanie głosem (LocalVoice BudujemyAI na Windows, Handy na Macu), GitHub oraz drugie opinie od innych modeli (Codex, Grok). Autor: Daniel Baranowski, BudujemyAI. Licencja: Apache 2.0. Język: polski.
 
 ## Strony
 

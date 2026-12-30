@@ -1,6 +1,6 @@
 ---
 name: starter-kit
-description: AI Starter BudujemyAI Kit — przeprowadza osobę etapami przez postawienie zestawu do pracy z Claude (struktura z CLAUDE.md, Bitwarden, Obsidian na Dysku Google z Gmailem, dyktowanie w Handy, GitHub, Codex i Grok). Używaj, gdy użytkownik wpisze /starter-kit, poprosi o instalację albo dokończenie „zestawu startowego”, „starter kitu BudujemyAI”, albo zapyta, na którym etapie instalacji jest.
+description: AI Starter BudujemyAI Kit — przeprowadza osobę etapami przez postawienie zestawu do pracy z Claude (struktura z CLAUDE.md, Bitwarden, Obsidian na Dysku Google z Gmailem, dyktowanie w LocalVoice BudujemyAI (na Macu w Handy), GitHub, Codex i Grok). Używaj, gdy użytkownik wpisze /starter-kit, poprosi o instalację albo dokończenie „zestawu startowego”, „starter kitu BudujemyAI”, albo zapyta, na którym etapie instalacji jest.
 argument-hint: "[numer etapu | dalej | stan]"
 ---
 
@@ -35,7 +35,7 @@ Cała instalacja to ok. 3 godziny. Dobrze dzieli się na 2–3 posiedzenia. Now�
 | 1 | `plany/01-struktura.md` | własny CLAUDE.md i folder pracy | 25 min |
 | 2 | `plany/02-bitwarden.md` | sejf na hasła | 20 min |
 | 3 | `plany/03-obsidian-dysk-gmail.md` | notatki w Obsidianie na Dysku Google, Claude czyta pocztę i pliki | 40 min |
-| 4 | `plany/04-handy.md` | dyktowanie zamiast pisania | 15 min |
+| 4 | `plany/04-localvoice.md` | dyktowanie zamiast pisania (LocalVoice BudujemyAI; na Macu Handy) | 25 min |
 | 5 | `plany/05-github.md` | konto GitHub i pierwsze prywatne repozytorium | 20 min |
 | 6 | `plany/06-codex-i-grok.md` | drugie opinie od innych modeli | 30 min |
 | 7 | `plany/07-plynna-praca.md` | `/handoff`, notatka „Mój zestaw AI”, nawyki | 15 min |

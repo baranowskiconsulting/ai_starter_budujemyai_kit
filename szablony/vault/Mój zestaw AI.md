@@ -20,7 +20,7 @@ tags:
 | Dysk Google | kopia notatek i dostęp z innych urządzeń | działa w tle | {{STAN_DYSK}} |
 | Łączniki Gmail / Kalendarz / Dysk | Claude czyta pocztę, kalendarz i pliki | w Claude: „+” → Łączniki | {{STAN_LACZNIKI}} |
 | rclone | Claude czyta Dokumenty i Arkusze Google | `rclone lsf gdrive:` | {{STAN_RCLONE}} |
-| Handy | dyktowanie zamiast pisania | przytrzymaj `{{SKROT_HANDY}}` i mów | {{STAN_HANDY}} |
+| Dyktowanie: LocalVoice BudujemyAI (na Macu Handy) | dyktowanie zamiast pisania | przytrzymaj `{{SKROT_DYKTOWANIA}}` i mów | {{STAN_DYKTOWANIA}} |
 | GitHub | kopia i historia projektów | `gh auth status` | {{STAN_GITHUB}} |
 | Codex | druga opinia od modelu OpenAI | w Claude: `/druga-opinia` | {{STAN_CODEX}} |
 | Grok | druga opinia od modelu xAI | w Claude: `/druga-opinia` | {{STAN_GROK}} |
