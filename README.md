@@ -35,6 +35,16 @@ Przeprowadź mnie przez instalację zestawu z repozytorium https://github.com/ba
 
 Potem odpowiadaj na pytania. Wrócić do przerwanej instalacji można w dowolnej rozmowie poleceniem `/starter-kit`.
 
+## Szybka opcja: sama struktura w 15 minut
+
+Nie masz teraz trzech godzin? Plik [`szybki-start.md`](szybki-start.md) zakłada tylko pierwszy element zestawu: folder pracy z Twoim `CLAUDE.md`, planem zadań i dziennikiem lekcji. Niczego nie instaluje.
+
+1. Otwórz [`szybki-start.md`](szybki-start.md) i skopiuj całą treść (na GitHubie: przycisk „Copy raw file” nad plikiem).
+2. Wklej ją jako wiadomość w Claude Code i wyślij.
+3. Odpowiedz na siedem pytań. Claude założy folder i pokaże, jak otworzyć w nim pierwszą rozmowę.
+
+Od tej chwili pracujesz z Claude według tych samych zasad co w pełnym zestawie. Resztę (sejf na hasła, notatki w chmurze, dyktowanie, GitHub) dołożysz później wiadomością z sekcji „Jak zacząć”; instalator rozpozna gotowy folder i go nie nadpisze.
+
 ## Bezpieczeństwo — przeczytaj, zanim zaczniesz
 
 - To repozytorium zawiera instrukcje, według których Twój Claude instaluje programy. **Przejrzyj [`docs/co-instalujemy.md`](docs/co-instalujemy.md)**: to pełna lista tego, co może zostać zainstalowane, skąd i kto to utrzymuje.
@@ -58,6 +68,7 @@ Jeśli użytkownik poprosił Cię o instalację tego zestawu:
 
 ```
 SKILL.md      skill /starter-kit: zasady, kolejność etapów, wznawianie
+szybki-start.md  szybka opcja: plik do wklejenia, zakłada sam folder pracy z CLAUDE.md
 plany/        instrukcje etapów 00–08 dla Claude
 szablony/     CLAUDE.md, notatki startowe, skille handoff i druga-opinia
 docs/         co-instalujemy.md, zrodla.md, pulapki.md

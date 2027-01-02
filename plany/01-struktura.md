@@ -10,6 +10,12 @@
 
 Wykryj, czy to już jest: w pliku postępu sprawdź „Folder pracy (vault)”. Jeśli folder istnieje i ma `CLAUDE.md`, zapytaj osobę, czy chce go zostawić, poprawić, czy zrobić od nowa.
 
+**Folder z szybkiego startu.** Zapytaj też, czy osoba założyła już folder pracy plikiem `szybki-start.md` (albo podała jego ścieżkę w pierwszej wiadomości). Jeśli tak:
+
+1. Poproś o ścieżkę i sprawdź, że są w nim `CLAUDE.md`, `Start.md` i `tasks/`. Niczego nie nadpisuj i nie rób wywiadu od nowa.
+2. Powiedz, czego temu folderowi brakuje względem pełnego zestawu: notatek `Mój zestaw AI.md` i `Bitwarden – ściąga.md` oraz ich dwóch wierszy w tabeli w `Start.md`. Po „tak” dodaj je z `<zestaw>/szablony/vault/` (pola wypełnij jak w tabeli w kroku 3; wiersze skopiuj z szablonu `Start.md`).
+3. Zapisz ścieżkę w postępie jako folder pracy i przejdź do sekcji „Sprawdzenie”. Kroki 1–4 pomiń.
+
 ## Kroki
 
 ### 1. Wywiad
