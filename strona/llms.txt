@@ -7,6 +7,10 @@
 - [Strona zestawu](https://aistarter.budujemyai.pl/): przegląd, mapa siedmiu części, etapy instalacji, know-how i typowe pułapki
 - [Instrukcja krok po kroku](https://aistarter.budujemyai.pl/instrukcja): wizualna instrukcja dla osób nietechnicznych, etap po etapie, z rysunkami i prawdziwymi ekranami
 
+## Szybka opcja
+
+- [Szybki start](https://github.com/baranowskiconsulting/ai_starter_budujemyai_kit/blob/main/szybki-start.md): jeden plik do wklejenia w Claude Code; po krótkim wywiadzie zakłada sam folder pracy z CLAUDE.md, planem zadań i dziennikiem lekcji, bez instalowania czegokolwiek
+
 ## Repozytorium
 
 - [Kod i plany etapów na GitHubie](https://github.com/baranowskiconsulting/ai_starter_budujemyai_kit): skill /starter-kit, plany etapów 00–08, szablony, lista instalowanych programów

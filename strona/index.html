@@ -199,6 +199,10 @@ section { display: grid; gap: 28px; }
 .start li { counter-increment: krok; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 8px; align-content: start; min-width: 0; }
 .start li::before { content: counter(krok); font: 800 1.6rem var(--font-display); color: var(--amber); line-height: 1; }
 .start p { color: var(--muted); }
+.quick { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.quick #szybki-stan { color: var(--muted); font-size: 0.95rem; flex-basis: 100%; min-height: 1.5em; }
+button.btn { border: 0; cursor: pointer; }
+.quick textarea { flex-basis: 100%; width: 100%; height: 200px; font: 0.82rem/1.5 var(--font-mono); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; resize: vertical; }
 
 /* ETAPY */
 .stages { display: grid; gap: 12px; padding: 0; list-style: none; }
@@ -310,6 +314,25 @@ footer strong { color: var(--fg); font-family: var(--font-display); font-size: 1
     <li><h3>Wklej wiadomość</h3><p>Tę z ramki u góry strony. Claude powie, co pobiera i dokąd, i poczeka na Twoją zgodę.</p></li>
     <li><h3>Odpowiadaj na pytania</h3><p>Claude pyta, tłumaczy i sprawdza każdy krok. Logujesz się zawsze sam, w przeglądarce. Haseł nie wpisujesz do rozmowy.</p></li>
   </ol>
+</section>
+
+<section aria-labelledby="h-szybko">
+  <div class="sec-head">
+    <p class="eyebrow">Szybka opcja</p>
+    <h2 id="h-szybko">Nie masz trzech godzin? Sama struktura w 15 minut</h2>
+    <p>Jeden plik zakłada pierwszy element zestawu: folder pracy z Twoim plikiem zasad, planem zadań i dziennikiem lekcji. Niczego nie instaluje. Od razu pracujesz z Claude według tych samych zasad, a resztę dokładasz, kiedy chcesz.</p>
+  </div>
+  <ol class="start">
+    <li><h3>Skopiuj plik</h3><p>Przyciskiem poniżej. To zwykły tekst z pytaniami i szablonami.</p></li>
+    <li><h3>Wklej do Claude Code</h3><p>Jako wiadomość. Claude zada siedem pytań o Ciebie i Twoją pracę.</p></li>
+    <li><h3>Pracuj</h3><p>Claude zakłada folder i pokazuje, jak otworzyć w nim pierwszą rozmowę. Pełny instalator później rozpozna ten folder i go nie nadpisze.</p></li>
+  </ol>
+  <div class="quick">
+    <button class="btn" id="kopiuj-szybki" type="button">Kopiuj szybki start</button>
+    <a href="https://github.com/baranowskiconsulting/ai_starter_budujemyai_kit/blob/main/szybki-start.md" target="_blank" rel="noopener">Zobacz plik na GitHubie</a>
+    <span id="szybki-stan" role="status"></span>
+    <textarea id="szybki-tekst" readonly hidden aria-label="Treść pliku szybkiego startu"></textarea>
+  </div>
 </section>
 
 <section aria-labelledby="h-etapy">
@@ -493,6 +516,39 @@ footer strong { color: var(--fg); font-family: var(--font-display); font-size: 1
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt.textContent).then(done, function () { zaznacz(); btn.textContent = 'Zaznaczono, naciśnij Ctrl+C'; });
     } else { zaznacz(); btn.textContent = 'Zaznaczono, naciśnij Ctrl+C'; }
+  });
+})();
+(function () {
+  var b = document.getElementById('kopiuj-szybki'), st = document.getElementById('szybki-stan');
+  if (!b || !st) return;
+  var ADRES = 'https://raw.githubusercontent.com/baranowskiconsulting/ai_starter_budujemyai_kit/main/szybki-start.md';
+  var tekst = null, p = null;
+  function pobierz() {
+    if (!p) p = fetch(ADRES).then(function (r) { if (!r.ok) throw new Error('http'); return r.text(); })
+      .then(function (t) { tekst = t; return t; }, function (e) { p = null; throw e; });
+    return p;
+  }
+  var pole = document.getElementById('szybki-tekst');
+  function blad() {
+    if (tekst && pole) {
+      pole.value = tekst; pole.hidden = false; pole.focus(); pole.select();
+      st.textContent = 'Cały plik jest zaznaczony w polu poniżej. Naciśnij Ctrl+C, a potem wklej do Claude Code.';
+    } else {
+      st.textContent = 'Nie udało się pobrać pliku. Otwórz go na GitHubie i użyj tam przycisku „Copy raw file”.';
+    }
+  }
+  function kopiuj(t) {
+    return navigator.clipboard.writeText(t).then(function () {
+      b.textContent = 'Skopiowano'; st.textContent = 'Wklej teraz do Claude Code (Ctrl+V) i wyślij.';
+      setTimeout(function () { b.textContent = 'Kopiuj szybki start'; }, 2500);
+    });
+  }
+  ['pointerenter', 'focus', 'touchstart'].forEach(function (e) { b.addEventListener(e, function () { pobierz().catch(function () {}); }, { passive: true }); });
+  b.addEventListener('click', function () {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) { blad(); return; }
+    if (tekst) { kopiuj(tekst).catch(blad); return; }
+    st.textContent = 'Pobieram plik…';
+    pobierz().then(kopiuj).catch(blad);
   });
 })();
 </script>
